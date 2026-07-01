@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Now Assist change summarization reads description, risk, impact, and assignment_group. Well-populated change records enable AI-generated risk assessments with real specificity.]]></ai_justification>
+        <check_name>Change Record Data Completeness</check_name>
+        <check_script><![CDATA[(function(checkDef, dateFilter) {
+    var cutoff = new GlideDateTime();
+    cutoff.addYearsUTC(-1);
+
+    var gaTotal = new GlideAggregate('change_request');
+    gaTotal.addQuery('sys_created_on', '>=', cutoff.getValue());
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;
+
+    if (total === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: 'No change requests in last 12 months',
+            finding: 'No change requests found in the last 12 months. Change data completeness cannot be assessed.'
+        };
+    }
+
+    var gaMissingDesc = new GlideAggregate('change_request');
+    gaMissingDesc.addQuery('sys_created_on', '>=', cutoff.getValue());
+    gaMissingDesc.addQuery('short_description', '');
+    gaMissingDesc.addAggregate('COUNT');
+    gaMissingDesc.query();
+    var missingDesc = gaMissingDesc.next() ? parseInt(gaMissingDesc.getAggregate('COUNT')) : 0;
+
+    var descPct = Math.round((missingDesc / total) * 100);
+    var actualValue = 'Missing description: ' + descPct + '% (' + missingDesc + ' of ' + total + ' changes in last 12 months)';
+
+    if (descPct <= 5) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: 'Only ' + descPct + '% of recent change requests are missing descriptions. Now Assist change summarization has strong text content for AI risk assessment.'
+        };
+    } else if (descPct <= 20) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: descPct + '% of recent change requests are missing descriptions (target: ≤5%). Now Assist change risk assessment will have gaps for undescribed changes.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: descPct + '% of recent change requests are missing descriptions. Now Assist change summarization reads short_description for AI risk assessment — critical data gap.'
+        };
+    }
+})]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>ITSM</module>
+        <number>CHK0000655</number>
+        <order>280</order>
+        <remediation_guidance>Enforce short_description as mandatory at change creation via UI policy. Target: ≤5% of changes missing descriptions in the trailing 12 months. Now Assist change summarization reads this field to generate AI risk assessments.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:41</sys_created_on>
+        <sys_id>e3b3cf0ccfe5c7d08935fb251d851cc2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_e3b3cf0ccfe5c7d08935fb251d851cc2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:41</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_e3b3cf0ccfe5c7d08935fb251d851cc2</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Now Assist change summarization reads description, risk, impact, and assignment_group. Well-populated change records enable AI-generated risk assessments with real specificity.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Change Record Data Completeness&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(checkDef, dateFilter) {
+    var cutoff = new GlideDateTime();
+    cutoff.addYearsUTC(-1);
+
+    var gaTotal = new GlideAggregate('change_request');
+    gaTotal.addQuery('sys_created_on', '&gt;=', cutoff.getValue());
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;
+
+    if (total === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: 'No change requests in last 12 months',
+            finding: 'No change requests found in the last 12 months. Change data completeness cannot be assessed.'
+        };
+    }
+
+    var gaMissingDesc = new GlideAggregate('change_request');
+    gaMissingDesc.addQuery('sys_created_on', '&gt;=', cutoff.getValue());
+    gaMissingDesc.addQuery('short_description', '');
+    gaMissingDesc.addAggregate('COUNT');
+    gaMissingDesc.query();
+    var missingDesc = gaMissingDesc.next() ? parseInt(gaMissingDesc.getAggregate('COUNT')) : 0;
+
+    var descPct = Math.round((missingDesc / total) * 100);
+    var actualValue = 'Missing description: ' + descPct + '% (' + missingDesc + ' of ' + total + ' changes in last 12 months)';
+
+    if (descPct &lt;= 5) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: 'Only ' + descPct + '% of recent change requests are missing descriptions. Now Assist change summarization has strong text content for AI risk assessment.'
+        };
+    } else if (descPct &lt;= 20) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: descPct + '% of recent change requests are missing descriptions (target: ≤5%). Now Assist change risk assessment will have gaps for undescribed changes.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: descPct + '% of recent change requests are missing descriptions. Now Assist change summarization reads short_description for AI risk assessment — critical data gap.'
+        };
+    }
+})]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;ITSM&lt;/module&gt;
+        &lt;number&gt;CHK0000655&lt;/number&gt;
+        &lt;order&gt;280&lt;/order&gt;
+        &lt;remediation_guidance&gt;Enforce short_description as mandatory at change creation via UI policy. Target: ≤5% of changes missing descriptions in the trailing 12 months. Now Assist change summarization reads this field to generate AI risk assessments.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:41&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;e3b3cf0ccfe5c7d08935fb251d851cc2&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_e3b3cf0ccfe5c7d08935fb251d851cc2&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:41&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>648600970</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:44</sys_created_on>
+        <sys_id>d6af7269cf65c7d48935fb251d851cf1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de4bf90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:44</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>12af7269db65c7d4017da51cb705c5f1</update_guid>
+        <update_guid_history>12af7269db65c7d4017da51cb705c5f1:0,2ee11b0409e10bd07c7b2042c86541b5:-1732668666</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">25826725cfed0bd48935fb251d851c39</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:07:04</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>07682c1313dc443b8089b3b1c454de29</sys_id>
+        <sys_metadata>e3b3cf0ccfe5c7d08935fb251d851cc2</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_e3b3cf0ccfe5c7d08935fb251d851cc2</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_e3b3cf0ccfe5c7d08935fb251d851cc2">d6af7269cf65c7d48935fb251d851cf1</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:07:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

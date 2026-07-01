@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Business service maps provide the service context Now Assist TSOM uses for impact analysis. Without maps, AI cannot determine affected services.]]></ai_justification>
+        <check_name>Business Service Mapping</check_name>
+        <check_script><![CDATA[(function(){var gr=new GlideRecord("cmdb_ci_service");gr.addQuery("active",true);gr.addQuery("has_map",true);gr.query();var mapped=gr.getRowCount();var gr2=new GlideRecord("cmdb_ci_service");gr2.addQuery("active",true);gr2.query();var total=gr2.getRowCount();return{status:mapped>=5?"ready":"needs_attention",actualValue:mapped+" services with maps of "+total+" total",finding:mapped<5?"Only "+mapped+" services have service maps. Now Assist TSOM uses maps for AI impact analysis -- incomplete maps limit assessment depth.":mapped+" services with maps -- Now Assist TSOM has service context for AI impact analysis."};})()]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>AIOPS</module>
+        <number>CHK0000761</number>
+        <order>60</order>
+        <remediation_guidance>Enable Service Mapping for key business services. Target your top 10 most critical applications.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:42</sys_created_on>
+        <sys_id>7fb3034ccfe5c7d08935fb251d851cfe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_7fb3034ccfe5c7d08935fb251d851cfe</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:42</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_7fb3034ccfe5c7d08935fb251d851cfe</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Business service maps provide the service context Now Assist TSOM uses for impact analysis. Without maps, AI cannot determine affected services.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Business Service Mapping&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(){var gr=new GlideRecord("cmdb_ci_service");gr.addQuery("active",true);gr.addQuery("has_map",true);gr.query();var mapped=gr.getRowCount();var gr2=new GlideRecord("cmdb_ci_service");gr2.addQuery("active",true);gr2.query();var total=gr2.getRowCount();return{status:mapped&gt;=5?"ready":"needs_attention",actualValue:mapped+" services with maps of "+total+" total",finding:mapped&lt;5?"Only "+mapped+" services have service maps. Now Assist TSOM uses maps for AI impact analysis -- incomplete maps limit assessment depth.":mapped+" services with maps -- Now Assist TSOM has service context for AI impact analysis."};})()]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;AIOPS&lt;/module&gt;
+        &lt;number&gt;CHK0000761&lt;/number&gt;
+        &lt;order&gt;60&lt;/order&gt;
+        &lt;remediation_guidance&gt;Enable Service Mapping for key business services. Target your top 10 most critical applications.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:42&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;7fb3034ccfe5c7d08935fb251d851cfe&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_7fb3034ccfe5c7d08935fb251d851cfe&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:42&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-1817582982</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:41</sys_created_on>
+        <sys_id>65affa29cf65c7d48935fb251d851c31</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de3f260000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:41</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>adaffa295765c7d46da44b4831af8030</update_guid>
+        <update_guid_history>adaffa295765c7d46da44b4831af8030:0,21c11b807fe10bd0a5369f66ab354087:-1366164006</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">f672e3e1cfed0bd48935fb251d851cc0</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:06:52</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>0013f4e24c74430686f5e76e91e01964</sys_id>
+        <sys_metadata>7fb3034ccfe5c7d08935fb251d851cfe</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_7fb3034ccfe5c7d08935fb251d851cfe</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_7fb3034ccfe5c7d08935fb251d851cfe">65affa29cf65c7d48935fb251d851c31</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:06:52</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Now Assist for WSD is the foundational plugin enabling all AI capabilities for workplace service delivery including space recommendations, reservation summarization, and occupancy insights. Without it no AI features are available regardless of data quality.]]></ai_justification>
+        <check_name>Now Assist for WSD Plugin Status</check_name>
+        <check_script><![CDATA[(function() { var gr = new GlideRecord("sys_store_app"); gr.addQuery("scope", "sn_now_assist_wsd"); gr.setLimit(1); gr.query(); if (gr.next()) { return { status: "ready", actualValue: "Now Assist for WSD is active", finding: "Now Assist for Workplace Service Delivery is active. AI-powered space recommendations, reservation summarization, and workplace insights are available." }; } var gr2 = new GlideRecord("sys_plugins"); gr2.addQuery("id", "sn_now_assist_wsd"); gr2.addQuery("active", true); gr2.setLimit(1); gr2.query(); if (gr2.next()) { return { status: "ready", actualValue: "Now Assist for WSD is active", finding: "Now Assist for Workplace Service Delivery is active. AI-powered space recommendations and workplace insights are available." }; } return { status: "not_ready", actualValue: "Now Assist for WSD not found or inactive", finding: "Now Assist for WSD is not active. All AI-powered workplace service delivery capabilities are unavailable without this plugin." }; })]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>WSD</module>
+        <number>CHK0000911</number>
+        <order>100</order>
+        <remediation_guidance>Activate Now Assist for Workplace Service Delivery via the ServiceNow Store. Confirm entitlement with your ServiceNow account team before activation.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:44</sys_created_on>
+        <sys_id>c4c3834ccfe5c7d08935fb251d851cc5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_c4c3834ccfe5c7d08935fb251d851cc5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:44</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_c4c3834ccfe5c7d08935fb251d851cc5</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Now Assist for WSD is the foundational plugin enabling all AI capabilities for workplace service delivery including space recommendations, reservation summarization, and occupancy insights. Without it no AI features are available regardless of data quality.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Now Assist for WSD Plugin Status&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function() { var gr = new GlideRecord("sys_store_app"); gr.addQuery("scope", "sn_now_assist_wsd"); gr.setLimit(1); gr.query(); if (gr.next()) { return { status: "ready", actualValue: "Now Assist for WSD is active", finding: "Now Assist for Workplace Service Delivery is active. AI-powered space recommendations, reservation summarization, and workplace insights are available." }; } var gr2 = new GlideRecord("sys_plugins"); gr2.addQuery("id", "sn_now_assist_wsd"); gr2.addQuery("active", true); gr2.setLimit(1); gr2.query(); if (gr2.next()) { return { status: "ready", actualValue: "Now Assist for WSD is active", finding: "Now Assist for Workplace Service Delivery is active. AI-powered space recommendations and workplace insights are available." }; } return { status: "not_ready", actualValue: "Now Assist for WSD not found or inactive", finding: "Now Assist for WSD is not active. All AI-powered workplace service delivery capabilities are unavailable without this plugin." }; })]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;WSD&lt;/module&gt;
+        &lt;number&gt;CHK0000911&lt;/number&gt;
+        &lt;order&gt;100&lt;/order&gt;
+        &lt;remediation_guidance&gt;Activate Now Assist for Workplace Service Delivery via the ServiceNow Store. Confirm entitlement with your ServiceNow account team before activation.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:44&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;c4c3834ccfe5c7d08935fb251d851cc5&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_c4c3834ccfe5c7d08935fb251d851cc5&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:44&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>1914620189</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:44</sys_created_on>
+        <sys_id>1aaf3269cf65c7d48935fb251d851cdd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de4a2b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:44</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>52af32696365c7d47a95fd5c1eec39dd</update_guid>
+        <update_guid_history>52af32696365c7d47a95fd5c1eec39dd:0,17611b4c57a10bd0eda268669d3f7317:1617791381</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">8d826325cfed0bd48935fb251d851c7e</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:07:01</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>7837d93dd40e454fa197b1a2f67ac9e1</sys_id>
+        <sys_metadata>c4c3834ccfe5c7d08935fb251d851cc5</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_c4c3834ccfe5c7d08935fb251d851cc5</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_c4c3834ccfe5c7d08935fb251d851cc5">1aaf3269cf65c7d48935fb251d851cdd</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:07:01</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

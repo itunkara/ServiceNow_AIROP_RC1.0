@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Hardware asset volume determines the breadth of Now Assist HAM AI analysis. Without sufficient asset records, AI refresh recommendations and lifecycle insights are limited in scope and reliability.]]></ai_justification>
+        <check_name>Hardware Asset Volume</check_name>
+        <check_script><![CDATA[(function() { var ga = new GlideAggregate("alm_hardware"); ga.addAggregate("COUNT"); ga.query(); var total = ga.next() ? parseInt(ga.getAggregate("COUNT")) : 0; if (total >= 500) { return { status: "ready", actualValue: total + " hardware asset records", finding: total + " hardware assets. Now Assist HAM has sufficient asset data for AI-powered lifecycle analysis and refresh recommendations." }; } else if (total >= 100) { return { status: "needs_attention", actualValue: total + " hardware asset records", finding: "Only " + total + " hardware assets (target: 500+). Now Assist HAM AI analysis will have limited coverage across the hardware estate." }; } else { return { status: "not_ready", actualValue: total + " hardware asset records", finding: "Only " + total + " hardware assets. Insufficient data for meaningful Now Assist HAM AI lifecycle recommendations." }; } })]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>HAM</module>
+        <number>CHK0000922</number>
+        <order>200</order>
+        <remediation_guidance>Ensure all hardware assets are tracked in ServiceNow. Import asset records from existing asset repositories or enable Discovery to automatically populate hardware asset records.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:44</sys_created_on>
+        <sys_id>94c3834ccfe5c7d08935fb251d851cf4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_94c3834ccfe5c7d08935fb251d851cf4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:44</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_94c3834ccfe5c7d08935fb251d851cf4</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Hardware asset volume determines the breadth of Now Assist HAM AI analysis. Without sufficient asset records, AI refresh recommendations and lifecycle insights are limited in scope and reliability.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Hardware Asset Volume&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function() { var ga = new GlideAggregate("alm_hardware"); ga.addAggregate("COUNT"); ga.query(); var total = ga.next() ? parseInt(ga.getAggregate("COUNT")) : 0; if (total &gt;= 500) { return { status: "ready", actualValue: total + " hardware asset records", finding: total + " hardware assets. Now Assist HAM has sufficient asset data for AI-powered lifecycle analysis and refresh recommendations." }; } else if (total &gt;= 100) { return { status: "needs_attention", actualValue: total + " hardware asset records", finding: "Only " + total + " hardware assets (target: 500+). Now Assist HAM AI analysis will have limited coverage across the hardware estate." }; } else { return { status: "not_ready", actualValue: total + " hardware asset records", finding: "Only " + total + " hardware assets. Insufficient data for meaningful Now Assist HAM AI lifecycle recommendations." }; } })]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;HAM&lt;/module&gt;
+        &lt;number&gt;CHK0000922&lt;/number&gt;
+        &lt;order&gt;200&lt;/order&gt;
+        &lt;remediation_guidance&gt;Ensure all hardware assets are tracked in ServiceNow. Import asset records from existing asset repositories or enable Discovery to automatically populate hardware asset records.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:44&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;94c3834ccfe5c7d08935fb251d851cf4&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_94c3834ccfe5c7d08935fb251d851cf4&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:44&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>1292988738</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:42</sys_created_on>
+        <sys_id>7dafbe29cf65c7d48935fb251d851c43</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de44b20000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:42</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>b5afbe29b865c7d47f8934511c60e643</update_guid>
+        <update_guid_history>b5afbe29b865c7d47f8934511c60e643:0,c761d74ccca10bd0bd621b928543c645:209965348</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">bf72abe1cfed0bd48935fb251d851c03</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:06:56</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>7534d09a5e9f472697dbf8331fc35509</sys_id>
+        <sys_metadata>94c3834ccfe5c7d08935fb251d851cf4</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_94c3834ccfe5c7d08935fb251d851cf4</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_94c3834ccfe5c7d08935fb251d851cf4">7dafbe29cf65c7d48935fb251d851c43</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:06:56</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

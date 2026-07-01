@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Metric rules define the thresholds that trigger DEX AI proactive investigation workflows. Without configured rules, DEX AI only reacts to manually created incidents, eliminating the proactive value proposition of DEX AI.]]></ai_justification>
+        <check_name>DEX Metric Rules Configuration</check_name>
+        <check_script><![CDATA[(function(checkDef, dateFilter) {    var ga = new GlideAggregate("dex_metric_rules");    ga.addAggregate("COUNT");    ga.query();    var count = ga.next() ? parseInt(ga.getAggregate("COUNT")) : 0;    var actualValue = count + " DEX metric rules configured";    if (count >= 10) {        return { status: "ready", actualValue: actualValue,            finding: count + " metric rules configured. DEX AI has sufficient thresholds to trigger proactive investigation workflows." };    } else if (count >= 3) {        return { status: "needs_attention", actualValue: actualValue,            finding: "Only " + count + " metric rules configured (target: 10+). Limited rule coverage for DEX AI proactive investigation." };    } else {        return { status: "not_ready", actualValue: actualValue,            finding: "Fewer than 3 DEX metric rules found. DEX AI cannot proactively trigger investigation workflows without metric rules." };    }})()]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>DEX</module>
+        <number>CHK0000838</number>
+        <order/>
+        <remediation_guidance>Configure metric threshold rules via dex_metric_rules_list.do for key device and application metrics. Metric rules define the conditions that trigger DEX AI investigation workflows — without them, AI diagnosis is only reactive rather than proactive.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:43</sys_created_on>
+        <sys_id>8cc3434ccfe5c7d08935fb251d851ce3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_8cc3434ccfe5c7d08935fb251d851ce3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:43</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_8cc3434ccfe5c7d08935fb251d851ce3</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Metric rules define the thresholds that trigger DEX AI proactive investigation workflows. Without configured rules, DEX AI only reacts to manually created incidents, eliminating the proactive value proposition of DEX AI.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;DEX Metric Rules Configuration&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(checkDef, dateFilter) {    var ga = new GlideAggregate("dex_metric_rules");    ga.addAggregate("COUNT");    ga.query();    var count = ga.next() ? parseInt(ga.getAggregate("COUNT")) : 0;    var actualValue = count + " DEX metric rules configured";    if (count &gt;= 10) {        return { status: "ready", actualValue: actualValue,            finding: count + " metric rules configured. DEX AI has sufficient thresholds to trigger proactive investigation workflows." };    } else if (count &gt;= 3) {        return { status: "needs_attention", actualValue: actualValue,            finding: "Only " + count + " metric rules configured (target: 10+). Limited rule coverage for DEX AI proactive investigation." };    } else {        return { status: "not_ready", actualValue: actualValue,            finding: "Fewer than 3 DEX metric rules found. DEX AI cannot proactively trigger investigation workflows without metric rules." };    }})()]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;DEX&lt;/module&gt;
+        &lt;number&gt;CHK0000838&lt;/number&gt;
+        &lt;order/&gt;
+        &lt;remediation_guidance&gt;Configure metric threshold rules via dex_metric_rules_list.do for key device and application metrics. Metric rules define the conditions that trigger DEX AI investigation workflows — without them, AI diagnosis is only reactive rather than proactive.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:43&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;8cc3434ccfe5c7d08935fb251d851ce3&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_8cc3434ccfe5c7d08935fb251d851ce3&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:43&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-583205165</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:42</sys_created_on>
+        <sys_id>75af7e29cf65c7d48935fb251d851cdc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de43d40000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:42</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>bdaf7e29e165c7d441c2ecf115b2f8db</update_guid>
+        <update_guid_history>bdaf7e29e165c7d441c2ecf115b2f8db:0,a3811bcc34a10bd04b7e9fba66fcd53b:1374160837</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">ef722be1cfed0bd48935fb251d851c52</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:06:55</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>a0e8091f2c874e2ea77d180f7d94d7a4</sys_id>
+        <sys_metadata>8cc3434ccfe5c7d08935fb251d851ce3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_8cc3434ccfe5c7d08935fb251d851ce3</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_8cc3434ccfe5c7d08935fb251d851ce3">75af7e29cf65c7d48935fb251d851cdc</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:06:55</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

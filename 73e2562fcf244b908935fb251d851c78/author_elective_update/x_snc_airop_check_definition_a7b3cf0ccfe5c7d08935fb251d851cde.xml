@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[High alert volume degrades Now Assist event correlation by overwhelming the signal-to-noise ratio. Now Assist AI groups and prioritizes alerts -- excessive volume reduces the quality of AI grouping recommendations.]]></ai_justification>
+        <check_name>Alert Volume and Noise Ratio</check_name>
+        <check_script><![CDATA[(function(checkDef, dateFilter) {
+    var cutoff = new GlideDateTime();
+    cutoff.addDaysUTC(-30);
+
+    var ga = new GlideAggregate('em_alert');
+    ga.addQuery('sys_created_on', '>=', cutoff.getValue());
+    ga.addAggregate('COUNT');
+    ga.query();
+    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;
+
+    var actualValue = count + ' alerts in last 30 days';
+
+    if (count === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: actualValue,
+            finding: 'No alerts in the last 30 days. Alert volume and noise ratio cannot be assessed — Event Management may not be in use.'
+        };
+    } else if (count < 10000) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: count + ' alerts in the last 30 days. Alert volume is within a manageable range for Now Assist ITOM event correlation accuracy.'
+        };
+    } else if (count < 50000) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: count + ' alerts in the last 30 days. High alert volume may degrade Now Assist ITOM event correlation accuracy — review alert tuning.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: count + ' alerts in the last 30 days. Extreme alert noise will overwhelm Now Assist ITOM event correlation and significantly degrade AI grouping accuracy.'
+        };
+    }
+})]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>ITOM</module>
+        <number>CHK0000673</number>
+        <order>60</order>
+        <remediation_guidance>Tune alert thresholds and filtering rules to reduce false-positive volume. Review alert management rules via em_alert_rule_list.do. Enable alert suppression for maintenance windows. High alert volume degrades Now Assist ITOM event correlation accuracy.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:41</sys_created_on>
+        <sys_id>a7b3cf0ccfe5c7d08935fb251d851cde</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_a7b3cf0ccfe5c7d08935fb251d851cde</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:41</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_a7b3cf0ccfe5c7d08935fb251d851cde</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[High alert volume degrades Now Assist event correlation by overwhelming the signal-to-noise ratio. Now Assist AI groups and prioritizes alerts -- excessive volume reduces the quality of AI grouping recommendations.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Alert Volume and Noise Ratio&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(checkDef, dateFilter) {
+    var cutoff = new GlideDateTime();
+    cutoff.addDaysUTC(-30);
+
+    var ga = new GlideAggregate('em_alert');
+    ga.addQuery('sys_created_on', '&gt;=', cutoff.getValue());
+    ga.addAggregate('COUNT');
+    ga.query();
+    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;
+
+    var actualValue = count + ' alerts in last 30 days';
+
+    if (count === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: actualValue,
+            finding: 'No alerts in the last 30 days. Alert volume and noise ratio cannot be assessed — Event Management may not be in use.'
+        };
+    } else if (count &lt; 10000) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: count + ' alerts in the last 30 days. Alert volume is within a manageable range for Now Assist ITOM event correlation accuracy.'
+        };
+    } else if (count &lt; 50000) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: count + ' alerts in the last 30 days. High alert volume may degrade Now Assist ITOM event correlation accuracy — review alert tuning.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: count + ' alerts in the last 30 days. Extreme alert noise will overwhelm Now Assist ITOM event correlation and significantly degrade AI grouping accuracy.'
+        };
+    }
+})]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;ITOM&lt;/module&gt;
+        &lt;number&gt;CHK0000673&lt;/number&gt;
+        &lt;order&gt;60&lt;/order&gt;
+        &lt;remediation_guidance&gt;Tune alert thresholds and filtering rules to reduce false-positive volume. Review alert management rules via em_alert_rule_list.do. Enable alert suppression for maintenance windows. High alert volume degrades Now Assist ITOM event correlation accuracy.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:41&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;a7b3cf0ccfe5c7d08935fb251d851cde&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_a7b3cf0ccfe5c7d08935fb251d851cde&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:41&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>1182582222</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:43</sys_created_on>
+        <sys_id>06afbe29cf65c7d48935fb251d851cd0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de45c50000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:43</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>4eafbe291965c7d4f1c4e2d593cb8acf</update_guid>
+        <update_guid_history>4eafbe291965c7d4f1c4e2d593cb8acf:0,96e1d7047ee10bd0c5320f8a0a8abc55:-1850222976</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">0882ebe1cfed0bd48935fb251d851cf3</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:06:57</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>3989ba8ff3d44588bea6e1c1eb7adc40</sys_id>
+        <sys_metadata>a7b3cf0ccfe5c7d08935fb251d851cde</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_a7b3cf0ccfe5c7d08935fb251d851cde</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_a7b3cf0ccfe5c7d08935fb251d851cde">06afbe29cf65c7d48935fb251d851cd0</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:06:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

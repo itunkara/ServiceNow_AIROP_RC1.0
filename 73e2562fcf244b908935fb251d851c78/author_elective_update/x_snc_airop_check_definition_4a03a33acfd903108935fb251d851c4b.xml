@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <x_snc_airop_check_definition action="DELETE">
+<ai_justification><![CDATA[Alert noise ratio measures how many alerts are meaningful vs automatically closed. High noise degrades Now Assist event correlation training signal.]]></ai_justification>
+<check_name>Alert Auto-Close Rate</check_name>
+<check_script><![CDATA[(function(checkDef, dateFilter) {
+    var cutoff = new GlideDateTime();
+    cutoff.addDaysUTC(-30);
+
+    var gaTotal = new GlideAggregate('em_alert');
+    gaTotal.addQuery('sys_created_on', '>=', cutoff.getValue());
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;
+
+    if (total === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: 'No alerts in last 30 days',
+            finding: 'No alerts found in the last 30 days. Auto-close rate cannot be assessed — Event Management may not be in use.'
+        };
+    }
+
+    var gaClosed = new GlideAggregate('em_alert');
+    gaClosed.addQuery('sys_created_on', '>=', cutoff.getValue());
+    gaClosed.addQuery('state', 'Closed');
+    gaClosed.addAggregate('COUNT');
+    gaClosed.query();
+    var closed = gaClosed.next() ? parseInt(gaClosed.getAggregate('COUNT')) : 0;
+
+    var pct = Math.round((closed / total) * 100);
+    var actualValue = total + ' alerts in last 30 days | ' + closed + ' closed (' + pct + '%)';
+
+    if (pct >= 50) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: pct + '% of recent alerts are closed. Healthy auto-close rate indicates clean CLEAR event processing — Now Assist ITOM event correlation training signal is not polluted by stale alerts.'
+        };
+    } else if (pct >= 20) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: 'Only ' + pct + '% of recent alerts are closed (target: 50%+). Low auto-close rate indicates noisy alerts that degrade Now Assist ITOM event correlation training signal.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: 'Only ' + pct + '% of recent alerts are closed. Very low auto-close rate means Now Assist ITOM is learning from a noisy, unresolved alert corpus — AI correlation accuracy will be significantly degraded.'
+        };
+    }
+})]]></check_script>
+<is_active>true</is_active>
+<is_clone_sensitive>false</is_clone_sensitive>
+<is_manual>false</is_manual>
+<module>ITOM</module>
+<number>CHK0005986</number>
+<order>70</order>
+<remediation_guidance>Configure CLEAR event processing to auto-close alerts when triggering conditions resolve. Enable idle timeout auto-close for transient alerts. High manual closure rates indicate noisy alerts that degrade Now Assist ITOM event correlation training signal.</remediation_guidance>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-06-09 22:05:59</sys_created_on>
+<sys_id>4a03a33acfd903108935fb251d851c4b</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-06-09 22:05:59</sys_updated_on>
+</x_snc_airop_check_definition>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application/>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_4a03a33acfd903108935fb251d851c4b</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+&lt;ai_justification&gt;&lt;![CDATA[Alert noise ratio measures how many alerts are meaningful vs automatically closed. High noise degrades Now Assist event correlation training signal.]]&gt;&lt;/ai_justification&gt;
+&lt;check_name&gt;Alert Auto-Close Rate&lt;/check_name&gt;
+&lt;check_script&gt;&lt;![CDATA[(function(checkDef, dateFilter) {
+    var cutoff = new GlideDateTime();
+    cutoff.addDaysUTC(-30);
+
+    var gaTotal = new GlideAggregate('em_alert');
+    gaTotal.addQuery('sys_created_on', '&gt;=', cutoff.getValue());
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;
+
+    if (total === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: 'No alerts in last 30 days',
+            finding: 'No alerts found in the last 30 days. Auto-close rate cannot be assessed — Event Management may not be in use.'
+        };
+    }
+
+    var gaClosed = new GlideAggregate('em_alert');
+    gaClosed.addQuery('sys_created_on', '&gt;=', cutoff.getValue());
+    gaClosed.addQuery('state', 'Closed');
+    gaClosed.addAggregate('COUNT');
+    gaClosed.query();
+    var closed = gaClosed.next() ? parseInt(gaClosed.getAggregate('COUNT')) : 0;
+
+    var pct = Math.round((closed / total) * 100);
+    var actualValue = total + ' alerts in last 30 days | ' + closed + ' closed (' + pct + '%)';
+
+    if (pct &gt;= 50) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: pct + '% of recent alerts are closed. Healthy auto-close rate indicates clean CLEAR event processing — Now Assist ITOM event correlation training signal is not polluted by stale alerts.'
+        };
+    } else if (pct &gt;= 20) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: 'Only ' + pct + '% of recent alerts are closed (target: 50%+). Low auto-close rate indicates noisy alerts that degrade Now Assist ITOM event correlation training signal.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: 'Only ' + pct + '% of recent alerts are closed. Very low auto-close rate means Now Assist ITOM is learning from a noisy, unresolved alert corpus — AI correlation accuracy will be significantly degraded.'
+        };
+    }
+})]]&gt;&lt;/check_script&gt;
+&lt;is_active&gt;true&lt;/is_active&gt;
+&lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+&lt;is_manual&gt;false&lt;/is_manual&gt;
+&lt;module&gt;ITOM&lt;/module&gt;
+&lt;number&gt;CHK0005986&lt;/number&gt;
+&lt;order&gt;70&lt;/order&gt;
+&lt;remediation_guidance&gt;Configure CLEAR event processing to auto-close alerts when triggering conditions resolve. Enable idle timeout auto-close for transient alerts. High manual closure rates indicate noisy alerts that degrade Now Assist ITOM event correlation training signal.&lt;/remediation_guidance&gt;
+&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+&lt;sys_created_on&gt;2026-06-09 22:05:59&lt;/sys_created_on&gt;
+&lt;sys_id&gt;4a03a33acfd903108935fb251d851c4b&lt;/sys_id&gt;
+&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+&lt;sys_updated_on&gt;2026-06-09 22:05:59&lt;/sys_updated_on&gt;
+&lt;/x_snc_airop_check_definition&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1295530625</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>1e8ee859cf1183508935fb251d851c20</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-10 05:21:18</sys_created_on>
+        <sys_id>7ea64907cf9947108935fb251d851c58</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19eaffa53910000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-10 05:21:18</sys_updated_on>
+        <type>Check Definition</type>
+        <update_guid>fea649070b994710218a63a2639b884a</update_guid>
+        <update_guid_history>fea649070b994710218a63a2639b884a:-1295530625</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">082f09cfcfdd47108935fb251d851c02</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-10 05:58:15</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>1a51e30681ba4d889370bcdc5fe1e410</sys_id>
+        <sys_metadata>4a03a33acfd903108935fb251d851c4b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_4a03a33acfd903108935fb251d851c4b</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_4a03a33acfd903108935fb251d851c4b">7ea64907cf9947108935fb251d851c58</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-10 05:58:15</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

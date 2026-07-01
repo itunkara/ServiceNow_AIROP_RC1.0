@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[KB volume is the primary training corpus for Now Assist AI Search and article summarization. Too few articles limits AI deflection coverage and reduces the breadth of self-service answers the AI can generate.]]></ai_justification>
+        <check_name>Active KB Article Count</check_name>
+        <check_script><![CDATA[(function(checkDef, dateFilter) {
+    var ga = new GlideAggregate('kb_knowledge');
+    ga.addQuery('workflow_state', 'published');
+    ga.addQuery('active', true);
+    ga.addAggregate('COUNT');
+    ga.query();
+    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;
+
+    var actualValue = count + ' published active KB articles';
+
+    if (count >= 100) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: count + ' published KB articles. Sufficient content for Now Assist AI Search and knowledge-based deflection.'
+        };
+    } else if (count >= 50) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: 'Only ' + count + ' published KB articles (target: 100+). Now Assist AI Search deflection coverage will be limited — expand KB content for top incident categories.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: 'Only ' + count + ' published KB articles. Insufficient content for meaningful Now Assist AI Search and knowledge deflection.'
+        };
+    }
+})]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>ITSM</module>
+        <number>CHK0000628</number>
+        <order>10</order>
+        <remediation_guidance>Increase KB article volume by migrating knowledge from existing sources. Target: 100+ published active articles before Now Assist enablement. Prioritize high-volume incident categories for maximum AI deflection coverage.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:41</sys_created_on>
+        <sys_id>ebb3cf0ccfe5c7d08935fb251d851c13</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_ebb3cf0ccfe5c7d08935fb251d851c13</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:41</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_ebb3cf0ccfe5c7d08935fb251d851c13</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[KB volume is the primary training corpus for Now Assist AI Search and article summarization. Too few articles limits AI deflection coverage and reduces the breadth of self-service answers the AI can generate.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Active KB Article Count&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(checkDef, dateFilter) {
+    var ga = new GlideAggregate('kb_knowledge');
+    ga.addQuery('workflow_state', 'published');
+    ga.addQuery('active', true);
+    ga.addAggregate('COUNT');
+    ga.query();
+    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;
+
+    var actualValue = count + ' published active KB articles';
+
+    if (count &gt;= 100) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: count + ' published KB articles. Sufficient content for Now Assist AI Search and knowledge-based deflection.'
+        };
+    } else if (count &gt;= 50) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: 'Only ' + count + ' published KB articles (target: 100+). Now Assist AI Search deflection coverage will be limited — expand KB content for top incident categories.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: 'Only ' + count + ' published KB articles. Insufficient content for meaningful Now Assist AI Search and knowledge deflection.'
+        };
+    }
+})]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;ITSM&lt;/module&gt;
+        &lt;number&gt;CHK0000628&lt;/number&gt;
+        &lt;order&gt;10&lt;/order&gt;
+        &lt;remediation_guidance&gt;Increase KB article volume by migrating knowledge from existing sources. Target: 100+ published active articles before Now Assist enablement. Prioritize high-volume incident categories for maximum AI deflection coverage.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:41&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;ebb3cf0ccfe5c7d08935fb251d851c13&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_ebb3cf0ccfe5c7d08935fb251d851c13&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:41&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>672532067</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:45</sys_created_on>
+        <sys_id>d6afb269cf65c7d48935fb251d851c61</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de4ce70000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:45</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>12afb2692865c7d4d9988ca471fb5b61</update_guid>
+        <update_guid_history>12afb2692865c7d4d9988ca471fb5b61:0,02f1574424e10bd05dff8aac7d50f301:-1774132219</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">71826725cfed0bd48935fb251d851cab</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:07:04</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>7b1bb435e2e340a8bafcad4408634724</sys_id>
+        <sys_metadata>ebb3cf0ccfe5c7d08935fb251d851c13</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_ebb3cf0ccfe5c7d08935fb251d851c13</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_ebb3cf0ccfe5c7d08935fb251d851c13">d6afb269cf65c7d48935fb251d851c61</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:07:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

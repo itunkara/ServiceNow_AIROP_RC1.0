@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_snc_airop.AROPCheckSeeder_GRC</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Script Include.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>AROPCheckSeeder_GRC</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AROPCheckSeeder_GRC = Class.create();
+AROPCheckSeeder_GRC.prototype = {
+    initialize: function() {},
+    getChecks: function() {
+        return [
+          {
+                    "module": "GRC",
+                    "check_name": "Now Assist GRC Plugin Status",
+                    "number": "CHK0001081",
+                    "order": "10",
+                    "check_script": "(function(checkDef, dateFilter) {\n    var checkPlugin = (function checkPlugin(storeScope, pluginSource) {    var result = { found: false, version: \"\", table: \"\" };    try {        var saGR = new GlideRecord(\"sys_store_app\");        saGR.addQuery(\"scope\", storeScope);        saGR.setLimit(1);        saGR.query();        if (saGR.next()) {            result.found = true;            result.version = saGR.getValue(\"version\") || \"\";            result.table = \"sys_store_app\";            return result;        }    } catch(e1) {}    if (pluginSource) {        try {            var spGR = new GlideRecord(\"sys_plugins\");            spGR.addQuery(\"source\", pluginSource);            spGR.addQuery(\"active\", true);            spGR.setLimit(1);            spGR.query();            if (spGR.next()) {                result.found = true;                result.version = spGR.getValue(\"version\") || \"\";                result.table = \"sys_plugins\";                return result;            }        } catch(e2) {}    }    return result;});\n    var result = checkPlugin(\"sn_irm_gen_ai\", \"sn_irm_gen_ai\");\n    if (result.found) {\n        return {\n            status: \"ready\",\n            actualValue: \"Now Assist for GRC (\" + \"sn_irm_gen_ai\" + \") installed | version: \" + result.version + \" | source: \" + result.table,\n            finding: \"Now Assist for GRC is installed. AI-assisted policy authoring and risk summarization are available.\"\n        };\n    } else {\n        return {\n            status: \"not_ready\",\n            actualValue: \"Now Assist for GRC (sn_irm_gen_ai) not found in sys_store_app or sys_plugins\",\n            finding: \"Now Assist for GRC (sn_irm_gen_ai) not found. AI-assisted policy authoring and risk summarization are unavailable.\"\n        };\n    }\n})()",
+                    "ai_justification": "Now Assist for GRC requires a dedicated plugin enabling AI-assisted policy authoring, control testing, and risk summarization.",
+                    "remediation_guidance": "Activate the Now Assist for GRC plugin (sn_irm_gen_ai) via sys_plugins_list.do. Confirm GRC Now Assist entitlement with your ServiceNow account team.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Now Assist GRC Plugin Status"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "Policy and Control Population",
+                    "number": "CHK0001082",
+                    "order": "20",
+                    "check_script": "(function() {\n    var policyTable = new GlideRecord(\"sn_compliance_policy\");\n    if (!policyTable.isValid()) {\n        return { status: \"value_blocker\", actualValue: \"Required table sn_compliance_policy not found\", finding: \"Compliance Policy table (sn_compliance_policy) is not available. Verify the Policy and Compliance plugin is active.\" };\n    }\n    var gaPolicy = new GlideAggregate(\"sn_compliance_policy\");\n    gaPolicy.addQuery(\"active\", true);\n    gaPolicy.addAggregate(\"COUNT\");\n    gaPolicy.query();\n    var policies = gaPolicy.next() ? parseInt(gaPolicy.getAggregate(\"COUNT\")) : 0;\n    var controls = 0;\n    var controlTable = new GlideRecord(\"sn_compliance_control\");\n    if (controlTable.isValid()) {\n        var gaControl = new GlideAggregate(\"sn_compliance_control\");\n        gaControl.addQuery(\"active\", true);\n        gaControl.addAggregate(\"COUNT\");\n        gaControl.query();\n        controls = gaControl.next() ? parseInt(gaControl.getAggregate(\"COUNT\")) : 0;\n    }\n    var actualValue = policies + \" active policies | \" + controls + \" active controls\";\n    if (policies >= 10 && controls >= 50) {\n        return { status: \"ready\", actualValue: actualValue, finding: \"Good GRC data foundation — Now Assist can perform AI-assisted compliance assessment across \" + policies + \" policies and \" + controls + \" controls.\" };\n    } else if (policies >= 5 || controls >= 20) {\n        return { status: \"needs_attention\", actualValue: actualValue, finding: \"Partial GRC data (\" + policies + \" policies, \" + controls + \" controls). Now Assist GRC AI assessment will have limited coverage. Target: 10+ policies, 50+ controls.\" };\n    } else {\n        return { status: \"value_blocker\", actualValue: actualValue, finding: \"Insufficient GRC data (\" + policies + \" policies, \" + controls + \" controls). Now Assist GRC AI assessment requires a comprehensive policy and control foundation.\" };\n    }\n})()",
+                    "ai_justification": "GRC policies and controls are the data foundation Now Assist GRC uses for AI-assisted compliance assessment and control testing recommendations.",
+                    "remediation_guidance": "Populate policies aligned to key frameworks (SOC2, ISO27001, NIST). Map controls to policies. Target: 10+ active policies, 50+ active controls.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Policy and Control Population"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "Risk Register Population",
+                    "number": "CHK0002961",
+                    "order": "30",
+                    "check_script": "(function(checkDef, dateFilter) {\n    var ga = new GlideAggregate('sn_risk_risk');\n    ga.addQuery('active', true);\n    ga.addAggregate('COUNT');\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;\n\n    var actualValue = count + ' active risk records';\n\n    if (count >= 20) {\n        return {\n            status: 'ready',\n            actualValue: actualValue,\n            finding: count + ' active risks — Now Assist GRC has sufficient risk context for AI-driven scoring and mitigation recommendations.'\n        };\n    } else if (count >= 5) {\n        return {\n            status: 'needs_attention',\n            actualValue: actualValue,\n            finding: 'Only ' + count + ' active risks (target: 20+). Now Assist GRC risk recommendations will have limited coverage.'\n        };\n    } else {\n        return {\n            status: 'not_ready',\n            actualValue: actualValue,\n            finding: 'Only ' + count + ' active risks. Now Assist GRC requires a populated risk register for AI-driven risk scoring and mitigation recommendations.'\n        };\n    }\n})",
+                    "ai_justification": "Risk records provide the risk context Now Assist GRC uses for AI-driven risk scoring and mitigation recommendations.",
+                    "remediation_guidance": "Populate risk register for key business domains. Assign risk owners. Map risks to controls. Target: 20+ active risks.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Risk Register Population"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "Attestation Workflow Configuration",
+                    "number": "CHK0002962",
+                    "order": "40",
+                    "check_script": "(function() {\n    var t = new GlideRecord(\"asmt_assessment_instance\");\n    if (!t.isValid()) {\n        return { status: \"value_blocker\", actualValue: \"Required table asmt_assessment_instance not found\", finding: \"Assessment Instance table is not available. Verify the Assessments plugin is active.\" };\n    }\n    var ga = new GlideAggregate(\"asmt_assessment_instance\");\n    ga.addQuery(\"state\", \"in_progress\");\n    ga.addAggregate(\"COUNT\");\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate(\"COUNT\")) : 0;\n    var actualValue = count + \" active attestation instances\";\n    if (count >= 10) {\n        return { status: \"ready\", actualValue: actualValue, finding: count + \" active attestation instances — Now Assist GRC has active workflow history for AI-assisted compliance verification.\" };\n    } else if (count >= 3) {\n        return { status: \"needs_attention\", actualValue: actualValue, finding: \"Only \" + count + \" active attestation instances (target: 10+). Now Assist GRC automated evidence collection will have limited workflow coverage.\" };\n    } else {\n        return { status: \"value_blocker\", actualValue: actualValue, finding: \"Only \" + count + \" active attestation instances. Now Assist GRC AI automated evidence collection requires active attestation workflows.\" };\n    }\n})()",
+                    "ai_justification": "Attestation workflows enable Now Assist GRC AI to automate control evidence collection and compliance verification.",
+                    "remediation_guidance": "Configure attestation workflows for key control domains. Enable automated attestation scheduling. Ensure tasks are in active state during assessment periods.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Attestation Workflow Configuration"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "Control Test Results",
+                    "number": "CHK0002963",
+                    "order": "50",
+                    "check_script": "(function(checkDef, dateFilter) {\n    if (!gs.tableExists('sn_audit_control_test')) {\n        return { status: 'not_applicable', actualValue: 'sn_audit_control_test not found', finding: 'Audit Management is not installed. Control test result check is not applicable.' };\n    }\n    var cutoff = new GlideDateTime();\n    cutoff.addYearsUTC(-1);\n    var gaTotal = new GlideAggregate('sn_audit_control_test');\n    gaTotal.addQuery('sys_created_on', '>=', cutoff.getValue());\n    gaTotal.addAggregate('COUNT');\n    gaTotal.query();\n    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;\n    if (total === 0) {\n        return { status: 'not_ready', actualValue: 'No control tests in last 12 months', finding: 'No control tests found in the last 12 months. Now Assist GRC AI audit preparation requires recent control test history.' };\n    }\n    var gaPass = new GlideAggregate('sn_audit_control_test');\n    gaPass.addQuery('sys_created_on', '>=', cutoff.getValue());\n    gaPass.addQuery('state', 'complete');\n    gaPass.addAggregate('COUNT');\n    gaPass.query();\n    var passed = gaPass.next() ? parseInt(gaPass.getAggregate('COUNT')) : 0;\n    var pct = Math.round((passed / total) * 100);\n    var actualValue = total + ' control tests (last 12 months) | ' + pct + '% complete';\n    if (total >= 50 && pct >= 70) {\n        return { status: 'ready', actualValue: actualValue, finding: total + ' control tests with ' + pct + '% completion. Now Assist GRC has sufficient test history for AI-powered audit preparation.' };\n    } else if (total >= 20 || pct >= 50) {\n        return { status: 'needs_attention', actualValue: actualValue, finding: total + ' control tests with ' + pct + '% completion (targets: 50+, 70%+). Now Assist GRC audit preparation will have reduced coverage.' };\n    } else {\n        return { status: 'not_ready', actualValue: actualValue, finding: 'Insufficient control test coverage (' + total + ' tests, ' + pct + '% complete). Now Assist GRC AI audit preparation requires comprehensive recent test history.' };\n    }\n})()",
+                    "ai_justification": "Control test results (sn_audit_control_test) provide the historical compliance evidence Now Assist GRC uses for AI-assisted audit preparation and gap analysis. Sufficient test volume and completion rate are prerequisites for meaningful AI audit insights.",
+                    "remediation_guidance": "Perform control testing via Audit Management. Target: 50+ control tests in the trailing 12 months with 70%+ completion rate. Now Assist GRC uses recent test history for AI audit preparation.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Control Test Results"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "GRC Framework Mapping",
+                    "number": "CHK0001086",
+                    "order": "60",
+                    "check_script": "(function(checkDef, dateFilter) {\n    var ga = new GlideAggregate('sn_compliance_authority_document');\n    ga.addQuery('active', true);\n    ga.addAggregate('COUNT');\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;\n\n    var actualValue = count + ' active authority documents / frameworks';\n\n    if (count >= 3) {\n        return {\n            status: 'ready',\n            actualValue: actualValue,\n            finding: count + ' regulatory frameworks mapped — Now Assist GRC can provide framework-specific AI compliance guidance.'\n        };\n    } else if (count >= 1) {\n        return {\n            status: 'needs_attention',\n            actualValue: actualValue,\n            finding: 'Only ' + count + ' framework(s) mapped (target: 3+). Now Assist GRC compliance recommendations will be limited to a narrow regulatory scope.'\n        };\n    } else {\n        return {\n            status: 'not_ready',\n            actualValue: actualValue,\n            finding: 'No regulatory frameworks mapped. Now Assist GRC requires framework context (e.g. SOC2, ISO27001, NIST) for AI compliance recommendations.'\n        };\n    }\n})",
+                    "ai_justification": "Regulatory framework mapping enables Now Assist GRC to provide framework-specific AI compliance recommendations.",
+                    "remediation_guidance": "Map controls and policies to relevant regulatory frameworks (SOC2, ISO27001, NIST, HIPAA) via sn_compliance_authority_document. Now Assist uses framework context for AI compliance guidance.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "GRC Framework Mapping"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "Issue and Exception Tracking",
+                    "number": "CHK0002965",
+                    "order": "70",
+                    "check_script": "(function() {\n    var t = new GlideRecord(\"sn_grc_issue\");\n    if (!t.isValid()) {\n        return { status: \"value_blocker\", actualValue: \"Required table sn_grc_issue not found\", finding: \"GRC Issue table (sn_grc_issue) is not available. Verify the GRC plugin is active.\" };\n    }\n    var ga = new GlideAggregate(\"sn_grc_issue\");\n    ga.addQuery(\"active\", true);\n    ga.addAggregate(\"COUNT\");\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate(\"COUNT\")) : 0;\n    var actualValue = count + \" active GRC issues\";\n    if (count >= 10) {\n        return { status: \"ready\", actualValue: actualValue, finding: count + \" active GRC issues being tracked — Now Assist GRC has remediation context for AI risk prioritization.\" };\n    } else if (count >= 3) {\n        return { status: \"needs_attention\", actualValue: actualValue, finding: \"Only \" + count + \" active GRC issues (target: 10+). Now Assist GRC risk prioritization recommendations will have limited issue context.\" };\n    } else {\n        return { status: \"value_blocker\", actualValue: actualValue, finding: \"Only \" + count + \" active GRC issues tracked. Now Assist GRC uses active issue history for AI risk prioritization and remediation recommendations.\" };\n    }\n})()",
+                    "ai_justification": "GRC issues and exceptions provide the remediation context Now Assist uses for AI-driven risk prioritization.",
+                    "remediation_guidance": "Log and actively track control failures as issues. Document exceptions with risk justification. Ensure issues remain active until formally resolved.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Issue and Exception Tracking"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "GRC Engagement and Audit Scheduling",
+                    "number": "CHK0001088",
+                    "order": "80",
+                    "check_script": "(function(checkDef, dateFilter) {\n    var ga = new GlideAggregate('sn_audit_engagement');\n    ga.addQuery('active', true);\n    ga.addAggregate('COUNT');\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;\n\n    var actualValue = count + ' active audit engagements';\n\n    if (count >= 3) {\n        return {\n            status: 'ready',\n            actualValue: actualValue,\n            finding: count + ' active audit engagements — Now Assist GRC can provide proactive AI compliance recommendations based on upcoming audit timelines.'\n        };\n    } else if (count >= 1) {\n        return {\n            status: 'needs_attention',\n            actualValue: actualValue,\n            finding: 'Only ' + count + ' active audit engagement(s) (target: 3+). Now Assist GRC proactive recommendations will be limited in scope.'\n        };\n    } else {\n        return {\n            status: 'not_ready',\n            actualValue: actualValue,\n            finding: 'No active audit engagements. Now Assist GRC proactive recommendations require an active audit schedule.'\n        };\n    }\n})",
+                    "ai_justification": "Audit engagements provide the audit calendar context Now Assist GRC uses for proactive compliance AI recommendations.",
+                    "remediation_guidance": "Schedule audits and compliance engagements via sn_audit_engagement. Now Assist GRC provides proactive AI recommendations based on upcoming audit timelines.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "GRC Engagement and Audit Scheduling"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "Risk Scoring Configuration",
+                    "number": "CHK0002967",
+                    "order": "90",
+                    "check_script": "(function(checkDef, dateFilter) {\n    var gaTotal = new GlideAggregate('sn_risk_risk');\n    gaTotal.addQuery('active', true);\n    gaTotal.addAggregate('COUNT');\n    gaTotal.query();\n    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;\n\n    if (total === 0) {\n        return {\n            status: 'not_applicable',\n            actualValue: 'No active risk records found',\n            finding: 'No active risks in the risk register. Risk scoring cannot be assessed.'\n        };\n    }\n\n    var gaScored = new GlideAggregate('sn_risk_risk');\n    gaScored.addQuery('active', true);\n    gaScored.addQuery('residual_risk_score', '>', 0);\n    gaScored.addAggregate('COUNT');\n    gaScored.query();\n    var scored = gaScored.next() ? parseInt(gaScored.getAggregate('COUNT')) : 0;\n\n    var pct = Math.round((scored / total) * 100);\n    var actualValue = pct + '% of active risks have residual scores (' + scored + '/' + total + ')';\n\n    if (pct >= 80) {\n        return {\n            status: 'ready',\n            actualValue: actualValue,\n            finding: pct + '% of risks have residual risk scores — Now Assist GRC can provide quantified AI risk recommendations.'\n        };\n    } else if (pct >= 50) {\n        return {\n            status: 'needs_attention',\n            actualValue: actualValue,\n            finding: 'Only ' + pct + '% of risks have residual scores (target: 80%). Now Assist GRC quantified risk assessment will have gaps for unscored records.'\n        };\n    } else {\n        return {\n            status: 'not_ready',\n            actualValue: actualValue,\n            finding: (total - scored) + ' risks missing residual risk scores (' + pct + '% scored). Now Assist GRC quantified risk assessment requires scored risk records.'\n        };\n    }\n})",
+                    "ai_justification": "Risk scoring configuration enables Now Assist GRC to provide quantified AI risk assessment recommendations.",
+                    "remediation_guidance": "Configure risk scoring methodology (likelihood x impact). Ensure all active risks have a residual_risk_score greater than zero. A score of 0 provides no quantified signal for Now Assist GRC.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "Risk Scoring Configuration"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "GRC Customization Risk",
+                    "number": "CHK0001090",
+                    "order": "100",
+                    "check_script": "(function(checkDef, dateFilter) {\n    var ga = new GlideAggregate('sys_script');\n    ga.addQuery('collection', 'IN', 'sn_compliance_control,sn_risk_risk');\n    ga.addQuery('active', true);\n    ga.addQuery('sys_created_by', 'NOT IN', 'glide.maint,system,admin,fred.luddy');\n    ga.addAggregate('COUNT');\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate('COUNT')) : 0;\n\n    var actualValue = count + ' custom Business Rules on GRC tables';\n\n    if (count <= 5) {\n        return {\n            status: 'ready',\n            actualValue: actualValue,\n            finding: 'Low GRC customization risk (' + count + ' custom BRs). Now Assist GRC AI workflow automation is unlikely to encounter conflicts.'\n        };\n    } else if (count <= 10) {\n        return {\n            status: 'needs_attention',\n            actualValue: actualValue,\n            finding: count + ' custom BRs on GRC tables. Moderate customization risk — test Now Assist GRC in sub-production before enabling in production.'\n        };\n    } else {\n        return {\n            status: 'not_ready',\n            actualValue: actualValue,\n            finding: 'High GRC customization risk: ' + count + ' custom BRs on core GRC tables. Now Assist GRC AI workflow automation may conflict with existing customizations.'\n        };\n    }\n})",
+                    "ai_justification": "Custom business rules on GRC tables can conflict with Now Assist GRC AI workflow automation.",
+                    "remediation_guidance": "Review custom Business Rules on sn_compliance_control and sn_risk_risk. Test Now Assist GRC with customizations enabled in a sub-production instance. Consider deactivating or consolidating redundant BRs.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "GRC Customization Risk"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "GRC Vendor Risk Data",
+                    "number": "CHK0002969",
+                    "order": "110",
+                    "check_script": "(function() {\n    var t = new GlideRecord(\"sn_vdr_risk_asmt_vdr_tiering_assessment\");\n    if (!t.isValid()) {\n        return { status: \"value_blocker\", actualValue: \"Required table sn_vdr_risk_asmt_vdr_tiering_assessment not found\", finding: \"TPRM Vendor Tiering Assessment table is not available. Verify the Vendor Risk Management plugin is active.\" };\n    }\n    var ga = new GlideAggregate(\"sn_vdr_risk_asmt_vdr_tiering_assessment\");\n    ga.addAggregate(\"COUNT\");\n    ga.query();\n    var count = ga.next() ? parseInt(ga.getAggregate(\"COUNT\")) : 0;\n    var actualValue = count + \" vendor tiering assessments\";\n    if (count >= 10) {\n        return { status: \"ready\", actualValue: actualValue, finding: count + \" vendor tiering assessments — Now Assist GRC has sufficient vendor context for AI supply chain risk analysis.\" };\n    } else if (count >= 3) {\n        return { status: \"needs_attention\", actualValue: actualValue, finding: \"Only \" + count + \" vendor tiering assessments (target: 10+). Now Assist GRC supply chain risk recommendations will have limited vendor coverage.\" };\n    } else {\n        return { status: \"value_blocker\", actualValue: actualValue, finding: \"Only \" + count + \" vendor tiering assessments. Now Assist GRC uses vendor data for AI supply chain risk recommendations — insufficient data for meaningful analysis.\" };\n    }\n})()",
+                    "ai_justification": "Vendor risk assessments provide the third-party risk context Now Assist GRC uses for AI-driven supply chain risk recommendations.",
+                    "remediation_guidance": "Populate vendor risk assessments via sn_vendor_risk_vendor_list.do. Assess top vendors by spend and criticality. Target: 10+ active vendor assessments.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "GRC Vendor Risk Data"
+          },
+          {
+                    "module": "GRC",
+                    "check_name": "GRC Performance Analytics",
+                    "number": "CHK0002970",
+                    "order": "120",
+                    "check_script": "(function(checkDef, dateFilter) {\n    // Use separate queries per keyword to avoid OR precedence issues\n    // then deduplicate by sys_id to avoid double-counting indicators\n    // that match multiple keywords\n    var matched = {};\n\n    function collectMatches(keyword) {\n        var gr = new GlideRecord('pa_indicators');\n        gr.addQuery('active', true);\n        gr.addQuery('name', 'CONTAINS', keyword);\n        gr.query();\n        while (gr.next()) {\n            matched[gr.getUniqueValue()] = true;\n        }\n    }\n\n    collectMatches('risk');\n    collectMatches('compliance');\n    collectMatches('audit');\n\n    var count = Object.keys(matched).length;\n    var actualValue = count + ' active GRC PA indicators';\n\n    if (count >= 3) {\n        return {\n            status: 'ready',\n            actualValue: actualValue,\n            finding: count + ' active GRC PA indicators — Now Assist can provide trend-based compliance AI insights.'\n        };\n    } else if (count >= 1) {\n        return {\n            status: 'needs_attention',\n            actualValue: actualValue,\n            finding: 'Only ' + count + ' active GRC PA indicator(s) (target: 3+). Now Assist GRC trend-based insights will be limited — point-in-time analysis only for uncovered metrics.'\n        };\n    } else {\n        return {\n            status: 'not_ready',\n            actualValue: actualValue,\n            finding: 'No active GRC PA indicators found. Now Assist GRC uses trend data for predictive compliance insights — without PA data AI can only provide point-in-time analysis.'\n        };\n    }\n})",
+                    "ai_justification": "GRC Performance Analytics indicators provide trend data Now Assist uses for predictive compliance insights.",
+                    "remediation_guidance": "Create PA indicators for key GRC metrics (control pass rate, risk exposure, open issues). Schedule data collection jobs. Target: 3+ active indicators covering risk, compliance, and audit domains.",
+                    "is_manual": "0",
+                    "is_clone_sensitive": "0",
+                    "sys_name": "GRC Performance Analytics"
+          }
+];
+    },
+    type: 'AROPCheckSeeder_GRC'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-08 21:20:32</sys_created_on>
+        <sys_id>d20f82a2cfd18f148935fb251d851c96</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>AROPCheckSeeder_GRC</sys_name>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>sys_script_include_d20f82a2cfd18f148935fb251d851c96</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 18:39:24</sys_updated_on>
+    </sys_script_include>
+</record_update>

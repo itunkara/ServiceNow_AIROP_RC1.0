@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script/>
+        <description/>
+        <direct>true</direct>
+        <endpoint>x_snc_airop_run_assessment.do</endpoint>
+        <html><![CDATA[<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+
+<g:evaluate var="jvar_modules">
+  var pMap = {
+    'ITSM': 'x_snc_airop.module.ITSM.enabled',
+    'ITOM': 'x_snc_airop.module.ITOM.enabled',
+    'CMDB': 'x_snc_airop.module.CMDB.enabled',
+    'HRSD': 'x_snc_airop.module.HRSD.enabled',
+    'CSM': 'x_snc_airop.module.CSM.enabled',
+    'FIELD_SERVICE': 'x_snc_airop.module.FIELD_SERVICE.enabled',
+    'AIOPS': 'x_snc_airop.module.AIOPS.enabled',
+    'GRC': 'x_snc_airop.module.GRC.enabled',
+    'SPM': 'x_snc_airop.module.SPM.enabled',
+    'PLATFORM': 'x_snc_airop.module.PLATFORM.enabled',
+    'VIRTUAL_AGENT': 'x_snc_airop.module.VIRTUAL_AGENT.enabled',
+    'DEX': 'x_snc_airop.module.DEX.enabled',
+    'SECOPS': 'x_snc_airop.module.SECOPS.enabled',
+    'HS': 'x_snc_airop.module.HS.enabled',
+    'OTSM': 'x_snc_airop.module.OTSM.enabled',
+    'CREATOR': 'x_snc_airop.module.CREATOR.enabled',
+    'SPO': 'x_snc_airop.module.SPO.enabled',
+    'TPRM': 'x_snc_airop.module.TPRM.enabled',
+    'LSD': 'x_snc_airop.module.LSD.enabled',
+    'WSD': 'x_snc_airop.module.WSD.enabled',
+    'HAM': 'x_snc_airop.module.HAM.enabled',
+    'SAM': 'x_snc_airop.module.SAM.enabled'
+  };
+  
+  var ena = [];
+  for (var mk in pMap) {
+    var propName = pMap[mk];
+    var propVal = gs.getProperty(propName, 'false');
+    if (propVal === 'true') {
+      ena.push(mk);
+    }
+  }
+  
+  jvar_modules = ena.length > 0 ? ena.join(', ') : 'No modules enabled';
+</g:evaluate>
+
+<g:evaluate var='jvar_last_run'>
+  var lastGr = new GlideRecord('x_snc_airop_assessment_run');
+  lastGr.addQuery('status', 'complete');
+  lastGr.orderByDesc('run_date');
+  lastGr.setLimit(1);
+  lastGr.query();
+  jvar_last_run = lastGr.next()
+    ? lastGr.getValue('name') + ' (' + lastGr.getValue('run_date') + ')'
+    : 'No completed runs yet';
+</g:evaluate>
+
+<g:evaluate var='jvar_auth'>
+  var svcUser = 'svc.airop';
+  var svcPass = gs.getProperty('x_snc_airop.svc_password', '');
+  jvar_auth = GlideStringUtil.base64Encode(svcUser + ':' + svcPass);
+</g:evaluate>
+
+<style>
+  body { background: #f0f0f0; }
+  .airop-container { max-width: 760px; margin: 40px auto; font-family: Arial, sans-serif; }
+  .airop-header { background: #032D42; color: #fff; padding: 24px 32px; border-radius: 8px 8px 0 0; }
+  .airop-header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+  .airop-header p { margin: 6px 0 0; font-size: 13px; opacity: 0.8; }
+  .airop-body { background: #fff; border: 1px solid #ddd; border-top: none; padding: 32px; border-radius: 0 0 8px 8px; }
+  .airop-info { background: #f4f7f9; border-left: 4px solid #032D42; padding: 16px 20px; margin-bottom: 16px; border-radius: 0 4px 4px 0; }
+  .airop-info p { margin: 5px 0; font-size: 13px; color: #333; }
+  .airop-info strong { color: #032D42; }
+  .airop-note { background: #e8f4fd; border-left: 4px solid #1976d2; padding: 14px 20px; margin-bottom: 16px; border-radius: 0 4px 4px 0; }
+  .airop-note p { margin: 0; font-size: 13px; color: #1565c0; }
+  .airop-divider { border: none; border-top: 1px solid #eee; margin: 24px 0; }
+  .airop-btn { display: inline-block; background: #63DF4E !important; color: #032D42 !important; font-weight: 700 !important; font-size: 15px !important; padding: 14px 32px !important; border: none !important; border-radius: 4px !important; cursor: pointer !important; }
+  .airop-btn:hover { background: #50c93d !important; }
+  .airop-links { margin-top: 24px; font-size: 13px; border-top: 1px solid #eee; padding-top: 16px; }
+  .airop-links a { color: #032D42; margin-right: 20px; text-decoration: none; }
+  .airop-links a:hover { text-decoration: underline; }
+  
+  /* Loading overlay styles */
+  .airop-loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .airop-loading-overlay.active {
+    display: flex;
+  }
+  
+  .airop-loading-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .airop-loading-spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px;
+    border: 4px solid #e0e0e0;
+    border-top: 4px solid #63DF4E;
+    border-radius: 50%;
+    animation: airop-spin 1s linear infinite;
+  }
+  
+  @keyframes airop-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .airop-loading-text {
+    font-size: 16px;
+    color: #032D42;
+    font-weight: 600;
+  }
+</style>
+
+<div class="airop-container">
+  <div class="airop-header">
+    <h1>ServiceNow AI Readiness Optimization Platform</h1>
+    <p>Automated assessment of AI activation readiness across ServiceNow modules</p>
+  </div>
+  <div class="airop-body">
+    <div class="airop-info">
+      <p><strong>Modules to be scanned:</strong> ${jvar_modules}</p>
+      <p><strong>Last completed run:</strong> ${jvar_last_run}</p>
+    </div>
+    <div class="airop-note">
+      <p><strong>Note:</strong> Only one assessment can run at a time. Once started, you will not be able to trigger another scan until this one completes. Depending on the number of modules enabled, the assessment may take several minutes to finish. You will be redirected to the run record automatically - refresh it to see live status updates.</p>
+    </div>
+    <hr class="airop-divider" />
+    <input type="hidden" id="airop_auth" value="${jvar_auth}" />
+    <button onclick="runAssessment()" class="airop-btn">Run Assessment Now</button>
+    <div id="airop_msg" style="margin-top:16px;font-size:13px;color:#032D42;"></div>
+    <div class="airop-links">
+      <a href="x_snc_airop_assessment_run_list.do">Assessment History</a>
+      <a href="x_snc_airop_check_definition_list.do">Check Catalog</a>
+      <a href="sys_properties_list.do?sysparm_query=nameLIKEx_snc_airop">Configuration</a>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="airop_loading_overlay" class="airop-loading-overlay">
+  <div class="airop-loading-box">
+    <div class="airop-loading-spinner"></div>
+    <div class="airop-loading-text">Assessment running...</div>
+    <div style="font-size: 12px; color: #666; margin-top: 12px;">This may take several minutes</div>
+  </div>
+</div>
+
+<script type="text/javascript">
+function runAssessment() {
+    if (!confirm("Start AI Readiness Assessment?\n\nThis will scan the enabled modules.\n\nThe assessment may take several minutes.")) return;
+    
+    // Show loading overlay
+    var overlay = document.getElementById('airop_loading_overlay');
+    if (overlay) overlay.classList.add('active');
+    
+    var btn = document.querySelector(".airop-btn");
+    if (btn) { btn.disabled = true; }
+    
+    setMsg("info", "Submitting assessment request...");
+    
+    var authEl = document.getElementById("airop_auth");
+    var auth = authEl ? authEl.value : "";
+    
+    fetch(window.location.protocol + "//" + window.location.host + "/api/x_snc_airop/assessment/trigger", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Basic " + auth },
+        credentials: "include"
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        var result = data.result || data;
+        if (result.status === "OK") {
+            // Redirect with overlay still showing
+            setTimeout(function() {
+                window.location.href = "x_snc_airop_assessment_run.do?sys_id=" + result.run_id;
+            }, 500);
+        } else if (result.status === "RUNNING") {
+            if (overlay) overlay.classList.remove('active');
+            setMsg("warning", "&#9888; An assessment is already in progress: <strong>" + result.run_name + "</strong>. <a href='x_snc_airop_assessment_run.do?sys_id=" + result.run_id + "' style='color:inherit;font-weight:600;'>View running assessment &#8594;</a>");
+            if (btn) btn.disabled = false;
+        } else {
+            if (overlay) overlay.classList.remove('active');
+            setMsg("error", "&#10005; " + (result.message || JSON.stringify(result)));
+            if (btn) btn.disabled = false;
+        }
+    })
+    .catch(function(err) {
+        if (overlay) overlay.classList.remove('active');
+        setMsg("error", "&#10005; Request failed: " + err.message);
+        if (btn) btn.disabled = false;
+    });
+}
+
+function setMsg(type, message) {
+    var box = document.getElementById("airop_msg");
+    if (!box) return;
+    var styles = {
+        info:    "background:#e8f4fd;border-left:4px solid #1976d2;color:#1565c0;",
+        warning: "background:#fff8e1;border-left:4px solid #e6a817;color:#7d5a00;",
+        error:   "background:#fdecea;border-left:4px solid #c0392b;color:#c0392b;"
+    };
+    box.setAttribute("style", (styles[type] || styles.info) + "padding:12px 16px;border-radius:0 4px 4px 0;");
+    box.innerHTML = message;
+}
+</script>
+
+</j:jelly>]]></html>
+        <name>run_assessment</name>
+        <processing_script><![CDATA[(function() {
+
+    if (request.getParameter("airop_action") != "run_now") return;
+
+    // Check if another assessment is already running
+    var running = new GlideRecord("x_snc_airop_assessment_run");
+    running.addQuery("status", "running");
+    running.setLimit(1);
+    running.query();
+    if (running.next()) {
+        gs.addErrorMessage("An assessment is already running: " +
+            running.getValue("name") +
+            ". Only one assessment can run at a time. Please wait for it to complete.");
+        response.sendRedirect("ui_page.do?sys_id=25c534f7cf68cf908935fb251d851c07");
+        return;
+    }
+
+    // Check at least one module is enabled
+    var pMap = {
+    'ITSM': 'x_snc_airop.module.ITSM.enabled',
+    'ITOM': 'x_snc_airop.module.ITOM.enabled',
+    'CMDB': 'x_snc_airop.module.CMDB.enabled',
+    'HRSD': 'x_snc_airop.module.HRSD.enabled',
+    'CSM': 'x_snc_airop.module.CSM.enabled',
+    'FIELD_SERVICE': 'x_snc_airop.module.FIELD_SERVICE.enabled',
+    'AIOPS': 'x_snc_airop.module.AIOPS.enabled',
+    'GRC': 'x_snc_airop.module.GRC.enabled',
+    'SPM': 'x_snc_airop.module.SPM.enabled',
+    'PLATFORM': 'x_snc_airop.module.PLATFORM.enabled',
+    'VIRTUAL_AGENT': 'x_snc_airop.module.VIRTUAL_AGENT.enabled',
+    'DEX': 'x_snc_airop.module.DEX.enabled',
+    'SECOPS': 'x_snc_airop.module.SECOPS.enabled',
+    'HS': 'x_snc_airop.module.HS.enabled',
+    'OTSM': 'x_snc_airop.module.OTSM.enabled',
+    'CREATOR': 'x_snc_airop.module.CREATOR.enabled',
+    'SPO': 'x_snc_airop.module.SPO.enabled',
+    'TPRM': 'x_snc_airop.module.TPRM.enabled',
+    'LSD': 'x_snc_airop.module.LSD.enabled',
+    'WSD': 'x_snc_airop.module.WSD.enabled',
+    'HAM': 'x_snc_airop.module.HAM.enabled',
+    'SAM': 'x_snc_airop.module.SAM.enabled'
+};
+
+    var enabled = [];
+    for (var m in pMap) {
+        if (gs.getProperty(pMap[m], "false") === "true") enabled.push(m);
+    }
+    if (enabled.length === 0) {
+        gs.addErrorMessage("No modules are currently enabled. Please enable at least one module in Configuration before running an assessment.");
+        response.sendRedirect("ui_page.do?sys_id=25c534f7cf68cf908935fb251d851c07");
+        return;
+    }
+
+    // Create the run record with status = running
+    var runGr = new GlideRecord("x_snc_airop_assessment_run");
+    runGr.setValue("name",            "AI Readiness Checks for: " + enabled.join(", "));
+    runGr.setValue("run_date",        new GlideDateTime());
+    runGr.setValue("triggered_by",    gs.getUserID());
+    runGr.setValue("status",          "running");
+    runGr.setValue("environment_type","unknown");
+    runGr.setValue("modules_scanned", enabled.join(", "));
+    var runId = runGr.insert();
+
+    // Fire the scheduled job immediately
+    var job = new GlideRecord("sysauto_script");
+    job.addQuery("name", "AIROP Scheduled Assessment");
+    job.setLimit(1);
+    job.query();
+    if (job.next()) {
+        job.setValue("next_action", new GlideDateTime());
+        job.setValue("active",      true);
+        job.update();
+    }
+
+    // Redirect to the new run record
+    response.sendRedirect("x_snc_airop_assessment_run.do?sys_id=" + runId);
+
+})();]]></processing_script>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 05:24:29</sys_created_on>
+        <sys_id>25c534f7cf68cf908935fb251d851c07</sys_id>
+        <sys_mod_count>47</sys_mod_count>
+        <sys_name>run_assessment</sys_name>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>sys_ui_page_25c534f7cf68cf908935fb251d851c07</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 07:45:21</sys_updated_on>
+    </sys_ui_page>
+</record_update>

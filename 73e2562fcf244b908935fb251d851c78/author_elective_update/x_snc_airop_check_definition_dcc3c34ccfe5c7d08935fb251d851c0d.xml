@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[License ownership data enables Now Assist SAM to route AI-generated optimization recommendations and reclamation tasks to the correct stakeholders. Without ownership, AI insights are generated but cannot be acted upon by the right people.]]></ai_justification>
+        <check_name>License Ownership Configuration</check_name>
+        <check_script><![CDATA[(function() { var gaTotal = new GlideAggregate("alm_license"); gaTotal.addQuery("active", true); gaTotal.addAggregate("COUNT"); gaTotal.query(); var total = gaTotal.next() ? parseInt(gaTotal.getAggregate("COUNT")) : 0; if (total === 0) { return { status: "not_applicable", actualValue: "No active license records found", finding: "No active license records. License ownership cannot be assessed." }; } var gaOwned = new GlideAggregate("alm_license"); gaOwned.addQuery("active", true); gaOwned.addEncodedQuery("owned_byISNOTEMPTY^ORmanaged_byISNOTEMPTY^ORassigned_toISNOTEMPTY"); gaOwned.addAggregate("COUNT"); gaOwned.query(); var withOwner = gaOwned.next() ? parseInt(gaOwned.getAggregate("COUNT")) : 0; var pct = Math.round((withOwner / total) * 100); var actualValue = pct + "% of active licenses have an owner/manager (" + withOwner + "/" + total + ")"; if (pct >= 80) { return { status: "ready", actualValue: actualValue, finding: pct + "% of active licenses have ownership assigned. Now Assist SAM AI reclamation and optimization recommendations can be routed to the correct license owners." }; } else if (pct >= 50) { return { status: "needs_attention", actualValue: actualValue, finding: "Only " + pct + "% of active licenses have ownership assigned (target: 80%+). Now Assist SAM AI recommendations may not reach the correct stakeholders." }; } else { return { status: "not_ready", actualValue: actualValue, finding: "Only " + pct + "% of licenses have ownership assigned. Now Assist SAM AI recommendations cannot be routed without license ownership data." }; } })]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>SAM</module>
+        <number>CHK0000937</number>
+        <order>700</order>
+        <remediation_guidance>Assign owners, managers, or responsible parties to all active license records. Navigate to Software Asset Management &gt; Licenses and populate the Owned By, Managed By, or Assigned To fields.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:44</sys_created_on>
+        <sys_id>dcc3c34ccfe5c7d08935fb251d851c0d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_dcc3c34ccfe5c7d08935fb251d851c0d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:44</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_dcc3c34ccfe5c7d08935fb251d851c0d</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[License ownership data enables Now Assist SAM to route AI-generated optimization recommendations and reclamation tasks to the correct stakeholders. Without ownership, AI insights are generated but cannot be acted upon by the right people.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;License Ownership Configuration&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function() { var gaTotal = new GlideAggregate("alm_license"); gaTotal.addQuery("active", true); gaTotal.addAggregate("COUNT"); gaTotal.query(); var total = gaTotal.next() ? parseInt(gaTotal.getAggregate("COUNT")) : 0; if (total === 0) { return { status: "not_applicable", actualValue: "No active license records found", finding: "No active license records. License ownership cannot be assessed." }; } var gaOwned = new GlideAggregate("alm_license"); gaOwned.addQuery("active", true); gaOwned.addEncodedQuery("owned_byISNOTEMPTY^ORmanaged_byISNOTEMPTY^ORassigned_toISNOTEMPTY"); gaOwned.addAggregate("COUNT"); gaOwned.query(); var withOwner = gaOwned.next() ? parseInt(gaOwned.getAggregate("COUNT")) : 0; var pct = Math.round((withOwner / total) * 100); var actualValue = pct + "% of active licenses have an owner/manager (" + withOwner + "/" + total + ")"; if (pct &gt;= 80) { return { status: "ready", actualValue: actualValue, finding: pct + "% of active licenses have ownership assigned. Now Assist SAM AI reclamation and optimization recommendations can be routed to the correct license owners." }; } else if (pct &gt;= 50) { return { status: "needs_attention", actualValue: actualValue, finding: "Only " + pct + "% of active licenses have ownership assigned (target: 80%+). Now Assist SAM AI recommendations may not reach the correct stakeholders." }; } else { return { status: "not_ready", actualValue: actualValue, finding: "Only " + pct + "% of licenses have ownership assigned. Now Assist SAM AI recommendations cannot be routed without license ownership data." }; } })]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;SAM&lt;/module&gt;
+        &lt;number&gt;CHK0000937&lt;/number&gt;
+        &lt;order&gt;700&lt;/order&gt;
+        &lt;remediation_guidance&gt;Assign owners, managers, or responsible parties to all active license records. Navigate to Software Asset Management &amp;gt; Licenses and populate the Owned By, Managed By, or Assigned To fields.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:44&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;dcc3c34ccfe5c7d08935fb251d851c0d&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_dcc3c34ccfe5c7d08935fb251d851c0d&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:44&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>221481920</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:44</sys_created_on>
+        <sys_id>56af7269cf65c7d48935fb251d851cea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de4bc10000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:44</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>9eaf72699965c7d470e256a0f2cb65e9</update_guid>
+        <update_guid_history>9eaf72699965c7d470e256a0f2cb65e9:0,3a61974cd4a10bd00d1db2bee0002f17:531792690</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">a1822725cfed0bd48935fb251d851cc0</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:07:03</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>0fbceaf57a1142e48c74524f6dd51990</sys_id>
+        <sys_metadata>dcc3c34ccfe5c7d08935fb251d851c0d</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_dcc3c34ccfe5c7d08935fb251d851c0d</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_dcc3c34ccfe5c7d08935fb251d851c0d">56af7269cf65c7d48935fb251d851cea</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:07:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Benefits realization data enables Now Assist SPM to validate AI portfolio investment recommendations with historical ROI evidence.]]></ai_justification>
+        <check_name>Benefits Realization Tracking</check_name>
+        <check_script><![CDATA[(function(checkDef, dateFilter) {
+    // pm_project.state is INTEGER: 3=Closed Complete, 4=Closed Incomplete
+    // pm_project.state INTEGER: 3=Closed Complete, 4=Closed Incomplete, 7=Closed Skipped
+    var gaTotal = new GlideAggregate('pm_project');
+    gaTotal.addQuery('state', 'IN', '3,4,7');
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;
+
+    if (total === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: 'No closed projects found',
+            finding: 'No closed projects found on this instance. Benefits realization tracking cannot be assessed.'
+        };
+    }
+
+    var gaWithBenefit = new GlideAggregate('pm_project');
+    gaWithBenefit.addQuery('state', 'IN', '3,4,7');
+    gaWithBenefit.addQuery('actual_benefit', '>', 0);
+    gaWithBenefit.addAggregate('COUNT');
+    gaWithBenefit.query();
+    var withBenefit = gaWithBenefit.next() ? parseInt(gaWithBenefit.getAggregate('COUNT')) : 0;
+
+    var actualValue = withBenefit + ' of ' + total + ' closed projects with benefits tracked';
+
+    if (withBenefit >= 10) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: withBenefit + ' closed projects with benefits data. Now Assist SPM can validate AI portfolio recommendations with historical ROI.'
+        };
+    } else if (withBenefit >= 3) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: 'Only ' + withBenefit + ' closed projects have benefits tracked (target: 10+). Now Assist SPM historical ROI validation will have limited data.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: 'Only ' + withBenefit + ' closed projects have benefits data. Now Assist SPM validates AI portfolio recommendations with historical ROI — insufficient data limits AI accuracy.'
+        };
+    }
+})]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>SPM</module>
+        <number>CHK0000788</number>
+        <order>90</order>
+        <remediation_guidance>Configure benefits realization tracking on projects. Record actual benefits greater than zero after project completion. Target: 10+ closed projects with benefits data. Now Assist SPM uses this for AI ROI validation.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:43</sys_created_on>
+        <sys_id>bbb3434ccfe5c7d08935fb251d851c54</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_bbb3434ccfe5c7d08935fb251d851c54</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:43</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_bbb3434ccfe5c7d08935fb251d851c54</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Benefits realization data enables Now Assist SPM to validate AI portfolio investment recommendations with historical ROI evidence.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;Benefits Realization Tracking&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(checkDef, dateFilter) {
+    // pm_project.state is INTEGER: 3=Closed Complete, 4=Closed Incomplete
+    // pm_project.state INTEGER: 3=Closed Complete, 4=Closed Incomplete, 7=Closed Skipped
+    var gaTotal = new GlideAggregate('pm_project');
+    gaTotal.addQuery('state', 'IN', '3,4,7');
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var total = gaTotal.next() ? parseInt(gaTotal.getAggregate('COUNT')) : 0;
+
+    if (total === 0) {
+        return {
+            status: 'not_applicable',
+            actualValue: 'No closed projects found',
+            finding: 'No closed projects found on this instance. Benefits realization tracking cannot be assessed.'
+        };
+    }
+
+    var gaWithBenefit = new GlideAggregate('pm_project');
+    gaWithBenefit.addQuery('state', 'IN', '3,4,7');
+    gaWithBenefit.addQuery('actual_benefit', '&gt;', 0);
+    gaWithBenefit.addAggregate('COUNT');
+    gaWithBenefit.query();
+    var withBenefit = gaWithBenefit.next() ? parseInt(gaWithBenefit.getAggregate('COUNT')) : 0;
+
+    var actualValue = withBenefit + ' of ' + total + ' closed projects with benefits tracked';
+
+    if (withBenefit &gt;= 10) {
+        return {
+            status: 'ready',
+            actualValue: actualValue,
+            finding: withBenefit + ' closed projects with benefits data. Now Assist SPM can validate AI portfolio recommendations with historical ROI.'
+        };
+    } else if (withBenefit &gt;= 3) {
+        return {
+            status: 'needs_attention',
+            actualValue: actualValue,
+            finding: 'Only ' + withBenefit + ' closed projects have benefits tracked (target: 10+). Now Assist SPM historical ROI validation will have limited data.'
+        };
+    } else {
+        return {
+            status: 'not_ready',
+            actualValue: actualValue,
+            finding: 'Only ' + withBenefit + ' closed projects have benefits data. Now Assist SPM validates AI portfolio recommendations with historical ROI — insufficient data limits AI accuracy.'
+        };
+    }
+})]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;SPM&lt;/module&gt;
+        &lt;number&gt;CHK0000788&lt;/number&gt;
+        &lt;order&gt;90&lt;/order&gt;
+        &lt;remediation_guidance&gt;Configure benefits realization tracking on projects. Record actual benefits greater than zero after project completion. Target: 10+ closed projects with benefits data. Now Assist SPM uses this for AI ROI validation.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:43&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;bbb3434ccfe5c7d08935fb251d851c54&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_bbb3434ccfe5c7d08935fb251d851c54&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:43&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-1155375627</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:43</sys_created_on>
+        <sys_id>8eaffe29cf65c7d48935fb251d851cee</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de483c0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:43</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>c6affe293e65c7d48a261a0f570892ee</update_guid>
+        <update_guid_history>c6affe293e65c7d48a261a0f570892ee:0,8dc157805ce10bd0530630f30c5f56bb:700176989</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">2482efe1cfed0bd48935fb251d851c00</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:06:59</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>3557ebc85f584c1d9cae056c38cc7969</sys_id>
+        <sys_metadata>bbb3434ccfe5c7d08935fb251d851c54</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_bbb3434ccfe5c7d08935fb251d851c54</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_bbb3434ccfe5c7d08935fb251d851c54">8eaffe29cf65c7d48935fb251d851cee</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:06:59</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

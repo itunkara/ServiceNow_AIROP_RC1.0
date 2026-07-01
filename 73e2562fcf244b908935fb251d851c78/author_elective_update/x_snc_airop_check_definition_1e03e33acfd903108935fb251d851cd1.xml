@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <x_snc_airop_check_definition action="DELETE">
+<ai_justification><![CDATA[Software models are the structured foundation that Now Assist SAM uses for AI license analysis and optimization. Without model coverage, AI cannot identify license waste, reclamation candidates, or optimization opportunities across the software estate.]]></ai_justification>
+<check_name>Software Model Coverage</check_name>
+<check_script><![CDATA[(function() { var gaTotal = new GlideAggregate("cmdb_sam_sw_install"); gaTotal.addAggregate("COUNT"); gaTotal.query(); var total = gaTotal.next() ? parseInt(gaTotal.getAggregate("COUNT")) : 0; if (total === 0) { return { status: "not_ready", actualValue: "No software install records found", finding: "No software install records found. Now Assist SAM has no data to analyze for license optimization or reclamation recommendations." }; } var gaModel = new GlideAggregate("cmdb_sam_sw_install"); gaModel.addQuery("software_model", "!=", ""); gaModel.addAggregate("COUNT"); gaModel.query(); var withModel = gaModel.next() ? parseInt(gaModel.getAggregate("COUNT")) : 0; var pct = Math.round((withModel / total) * 100); var actualValue = pct + "% of software installs have a model (" + withModel + "/" + total + ")"; if (pct >= 80) { return { status: "ready", actualValue: actualValue, finding: pct + "% of software installs are linked to a software model. Now Assist SAM has strong structured data for AI-powered license analysis and optimization." }; } else if (pct >= 50) { return { status: "needs_attention", actualValue: actualValue, finding: "Only " + pct + "% of software installs have a software model (target: 80%+). Now Assist SAM AI recommendations will have reduced accuracy without complete model coverage." }; } else { return { status: "not_ready", actualValue: actualValue, finding: "Only " + pct + "% of software installs have a software model. Insufficient structured data for meaningful Now Assist SAM AI license optimization recommendations." }; } })]]></check_script>
+<is_active>true</is_active>
+<is_clone_sensitive>false</is_clone_sensitive>
+<is_manual>false</is_manual>
+<module>SAM</module>
+<number>CHK0006244</number>
+<order>200</order>
+<remediation_guidance>Normalize software installs against the ServiceNow software model library. Use the SAM Normalization workspace to identify and map unrecognized software. Target: 80%+ model coverage.</remediation_guidance>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-06-09 22:06:00</sys_created_on>
+<sys_id>1e03e33acfd903108935fb251d851cd1</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-06-09 22:06:00</sys_updated_on>
+</x_snc_airop_check_definition>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application/>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_1e03e33acfd903108935fb251d851cd1</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+&lt;ai_justification&gt;&lt;![CDATA[Software models are the structured foundation that Now Assist SAM uses for AI license analysis and optimization. Without model coverage, AI cannot identify license waste, reclamation candidates, or optimization opportunities across the software estate.]]&gt;&lt;/ai_justification&gt;
+&lt;check_name&gt;Software Model Coverage&lt;/check_name&gt;
+&lt;check_script&gt;&lt;![CDATA[(function() { var gaTotal = new GlideAggregate("cmdb_sam_sw_install"); gaTotal.addAggregate("COUNT"); gaTotal.query(); var total = gaTotal.next() ? parseInt(gaTotal.getAggregate("COUNT")) : 0; if (total === 0) { return { status: "not_ready", actualValue: "No software install records found", finding: "No software install records found. Now Assist SAM has no data to analyze for license optimization or reclamation recommendations." }; } var gaModel = new GlideAggregate("cmdb_sam_sw_install"); gaModel.addQuery("software_model", "!=", ""); gaModel.addAggregate("COUNT"); gaModel.query(); var withModel = gaModel.next() ? parseInt(gaModel.getAggregate("COUNT")) : 0; var pct = Math.round((withModel / total) * 100); var actualValue = pct + "% of software installs have a model (" + withModel + "/" + total + ")"; if (pct &gt;= 80) { return { status: "ready", actualValue: actualValue, finding: pct + "% of software installs are linked to a software model. Now Assist SAM has strong structured data for AI-powered license analysis and optimization." }; } else if (pct &gt;= 50) { return { status: "needs_attention", actualValue: actualValue, finding: "Only " + pct + "% of software installs have a software model (target: 80%+). Now Assist SAM AI recommendations will have reduced accuracy without complete model coverage." }; } else { return { status: "not_ready", actualValue: actualValue, finding: "Only " + pct + "% of software installs have a software model. Insufficient structured data for meaningful Now Assist SAM AI license optimization recommendations." }; } })]]&gt;&lt;/check_script&gt;
+&lt;is_active&gt;true&lt;/is_active&gt;
+&lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+&lt;is_manual&gt;false&lt;/is_manual&gt;
+&lt;module&gt;SAM&lt;/module&gt;
+&lt;number&gt;CHK0006244&lt;/number&gt;
+&lt;order&gt;200&lt;/order&gt;
+&lt;remediation_guidance&gt;Normalize software installs against the ServiceNow software model library. Use the SAM Normalization workspace to identify and map unrecognized software. Target: 80%+ model coverage.&lt;/remediation_guidance&gt;
+&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+&lt;sys_created_on&gt;2026-06-09 22:06:00&lt;/sys_created_on&gt;
+&lt;sys_id&gt;1e03e33acfd903108935fb251d851cd1&lt;/sys_id&gt;
+&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+&lt;sys_updated_on&gt;2026-06-09 22:06:00&lt;/sys_updated_on&gt;
+&lt;/x_snc_airop_check_definition&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1776147884</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>1e8ee859cf1183508935fb251d851c20</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-10 05:21:26</sys_created_on>
+        <sys_id>74b6c147cf9947108935fb251d851c23</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19eaffa731b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-10 05:21:26</sys_updated_on>
+        <type>Check Definition</type>
+        <update_guid>bcb6c147ba994710aa845ff6346bb221</update_guid>
+        <update_guid_history>bcb6c147ba994710aa845ff6346bb221:-1776147884</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">a31f45cfcfdd47108935fb251d851ca7</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-10 05:58:14</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>bd2ae2f07eea4c1c917c082449a89e29</sys_id>
+        <sys_metadata>1e03e33acfd903108935fb251d851cd1</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_1e03e33acfd903108935fb251d851cd1</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_1e03e33acfd903108935fb251d851cd1">74b6c147cf9947108935fb251d851c23</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-10 05:58:14</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

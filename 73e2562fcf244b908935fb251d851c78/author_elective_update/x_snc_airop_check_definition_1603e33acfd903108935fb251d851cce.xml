@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <x_snc_airop_check_definition action="DELETE">
+<ai_justification><![CDATA[Warranty expiration data is a primary signal Now Assist HAM uses for AI-powered proactive refresh recommendations and risk alerts. Without warranty dates, AI cannot identify assets approaching end of warranty or generate timely replacement recommendations.]]></ai_justification>
+<check_name>Warranty Expiration Data</check_name>
+<check_script><![CDATA[(function() { var gaTotal = new GlideAggregate("alm_hardware"); gaTotal.addAggregate("COUNT"); gaTotal.query(); var total = gaTotal.next() ? parseInt(gaTotal.getAggregate("COUNT")) : 0; if (total === 0) { return { status: "not_ready", actualValue: "No hardware asset records found", finding: "No hardware asset records. Warranty data cannot be assessed." }; } var gaWarranty = new GlideAggregate("alm_hardware"); gaWarranty.addQuery("warranty_expiration", "!=", ""); gaWarranty.addAggregate("COUNT"); gaWarranty.query(); var withWarranty = gaWarranty.next() ? parseInt(gaWarranty.getAggregate("COUNT")) : 0; var pct = Math.round((withWarranty / total) * 100); var actualValue = pct + "% of hardware assets have warranty expiration data (" + withWarranty + "/" + total + ")"; if (pct >= 80) { return { status: "ready", actualValue: actualValue, finding: pct + "% of hardware assets have warranty expiration dates. Now Assist HAM can generate AI-powered warranty risk alerts and proactive refresh recommendations." }; } else if (pct >= 50) { return { status: "needs_attention", actualValue: actualValue, finding: "Only " + pct + "% of assets have warranty expiration data (target: 80%+). Now Assist HAM AI warranty risk analysis will have incomplete coverage." }; } else { return { status: "not_ready", actualValue: actualValue, finding: "Only " + pct + "% of assets have warranty expiration data. Now Assist HAM cannot generate meaningful AI warranty risk alerts without this data." }; } })]]></check_script>
+<is_active>true</is_active>
+<is_clone_sensitive>false</is_clone_sensitive>
+<is_manual>false</is_manual>
+<module>HAM</module>
+<number>CHK0006237</number>
+<order>500</order>
+<remediation_guidance>Populate warranty expiration dates on all hardware asset records. Import warranty data from procurement records or vendor portals. Navigate to Hardware Asset Management &gt; Assets to bulk update warranty fields.</remediation_guidance>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-06-09 22:06:00</sys_created_on>
+<sys_id>1603e33acfd903108935fb251d851cce</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-06-09 22:06:00</sys_updated_on>
+</x_snc_airop_check_definition>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application/>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_1603e33acfd903108935fb251d851cce</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+&lt;ai_justification&gt;&lt;![CDATA[Warranty expiration data is a primary signal Now Assist HAM uses for AI-powered proactive refresh recommendations and risk alerts. Without warranty dates, AI cannot identify assets approaching end of warranty or generate timely replacement recommendations.]]&gt;&lt;/ai_justification&gt;
+&lt;check_name&gt;Warranty Expiration Data&lt;/check_name&gt;
+&lt;check_script&gt;&lt;![CDATA[(function() { var gaTotal = new GlideAggregate("alm_hardware"); gaTotal.addAggregate("COUNT"); gaTotal.query(); var total = gaTotal.next() ? parseInt(gaTotal.getAggregate("COUNT")) : 0; if (total === 0) { return { status: "not_ready", actualValue: "No hardware asset records found", finding: "No hardware asset records. Warranty data cannot be assessed." }; } var gaWarranty = new GlideAggregate("alm_hardware"); gaWarranty.addQuery("warranty_expiration", "!=", ""); gaWarranty.addAggregate("COUNT"); gaWarranty.query(); var withWarranty = gaWarranty.next() ? parseInt(gaWarranty.getAggregate("COUNT")) : 0; var pct = Math.round((withWarranty / total) * 100); var actualValue = pct + "% of hardware assets have warranty expiration data (" + withWarranty + "/" + total + ")"; if (pct &gt;= 80) { return { status: "ready", actualValue: actualValue, finding: pct + "% of hardware assets have warranty expiration dates. Now Assist HAM can generate AI-powered warranty risk alerts and proactive refresh recommendations." }; } else if (pct &gt;= 50) { return { status: "needs_attention", actualValue: actualValue, finding: "Only " + pct + "% of assets have warranty expiration data (target: 80%+). Now Assist HAM AI warranty risk analysis will have incomplete coverage." }; } else { return { status: "not_ready", actualValue: actualValue, finding: "Only " + pct + "% of assets have warranty expiration data. Now Assist HAM cannot generate meaningful AI warranty risk alerts without this data." }; } })]]&gt;&lt;/check_script&gt;
+&lt;is_active&gt;true&lt;/is_active&gt;
+&lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+&lt;is_manual&gt;false&lt;/is_manual&gt;
+&lt;module&gt;HAM&lt;/module&gt;
+&lt;number&gt;CHK0006237&lt;/number&gt;
+&lt;order&gt;500&lt;/order&gt;
+&lt;remediation_guidance&gt;Populate warranty expiration dates on all hardware asset records. Import warranty data from procurement records or vendor portals. Navigate to Hardware Asset Management &amp;gt; Assets to bulk update warranty fields.&lt;/remediation_guidance&gt;
+&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+&lt;sys_created_on&gt;2026-06-09 22:06:00&lt;/sys_created_on&gt;
+&lt;sys_id&gt;1603e33acfd903108935fb251d851cce&lt;/sys_id&gt;
+&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+&lt;sys_updated_on&gt;2026-06-09 22:06:00&lt;/sys_updated_on&gt;
+&lt;/x_snc_airop_check_definition&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>771140268</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>1e8ee859cf1183508935fb251d851c20</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-10 05:21:28</sys_created_on>
+        <sys_id>49b60547cf9947108935fb251d851c42</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19eaffa781d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-10 05:21:28</sys_updated_on>
+        <type>Check Definition</type>
+        <update_guid>81b60547a4994710555aee12af5dc241</update_guid>
+        <update_guid_history>81b60547a4994710555aee12af5dc241:771140268</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">a31f05cfcfdd47108935fb251d851c70</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-10 05:58:13</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>0bdef21c5c544706890c353ec182dc24</sys_id>
+        <sys_metadata>1603e33acfd903108935fb251d851cce</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_1603e33acfd903108935fb251d851cce</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_1603e33acfd903108935fb251d851cce">49b60547cf9947108935fb251d851c42</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-10 05:58:13</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

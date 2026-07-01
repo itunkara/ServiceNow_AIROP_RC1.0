@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_airop_check_definition">
+    <x_snc_airop_check_definition action="DELETE">
+        <ai_justification><![CDATA[Inspection volume reflects operational safety activity that benefits from AI-assisted finding generation and risk scoring. Higher inspection volumes increase the ROI of Now Assist recommendations and automated corrective action creation.]]></ai_justification>
+        <check_name>HS Inspection Volume</check_name>
+        <check_script><![CDATA[(function(){
+var ga=new GlideAggregate("sn_hs_rm_inspection");
+ga.addAggregate("COUNT");ga.query();
+var c=ga.next()?parseInt(ga.getAggregate("COUNT")):0;
+if(c>=20)return{status:"ready",actualValue:c+" inspections",finding:c+" inspections found."};
+if(c>0)return{status:"needs_attention",actualValue:c+" inspections",finding:c+" inspections found."};
+return{status:"needs_attention",actualValue:"0 inspections",finding:"No safety inspections found."};
+})()]]></check_script>
+        <is_active>true</is_active>
+        <is_clone_sensitive>false</is_clone_sensitive>
+        <is_manual>false</is_manual>
+        <module>HS</module>
+        <number>CHK0000854</number>
+        <order/>
+        <remediation_guidance>Conduct safety inspections through the HS module.</remediation_guidance>
+        <sys_class_name>x_snc_airop_check_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-13 17:01:43</sys_created_on>
+        <sys_id>88c3834ccfe5c7d08935fb251d851c23</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_update_name>x_snc_airop_check_definition_88c3834ccfe5c7d08935fb251d851c23</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-13 17:01:43</sys_updated_on>
+    </x_snc_airop_check_definition>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</application>
+        <file_path/>
+        <instance_id>48bb485aebdefa90cbdefceacad0cd82</instance_id>
+        <instance_name>demoalectriallwf137518</instance_name>
+        <name>x_snc_airop_check_definition_88c3834ccfe5c7d08935fb251d851c23</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="x_snc_airop_check_definition"&gt;
+    &lt;x_snc_airop_check_definition action="INSERT_OR_UPDATE"&gt;
+        &lt;ai_justification&gt;&lt;![CDATA[Inspection volume reflects operational safety activity that benefits from AI-assisted finding generation and risk scoring. Higher inspection volumes increase the ROI of Now Assist recommendations and automated corrective action creation.]]&gt;&lt;/ai_justification&gt;
+        &lt;check_name&gt;HS Inspection Volume&lt;/check_name&gt;
+        &lt;check_script&gt;&lt;![CDATA[(function(){
+var ga=new GlideAggregate("sn_hs_rm_inspection");
+ga.addAggregate("COUNT");ga.query();
+var c=ga.next()?parseInt(ga.getAggregate("COUNT")):0;
+if(c&gt;=20)return{status:"ready",actualValue:c+" inspections",finding:c+" inspections found."};
+if(c&gt;0)return{status:"needs_attention",actualValue:c+" inspections",finding:c+" inspections found."};
+return{status:"needs_attention",actualValue:"0 inspections",finding:"No safety inspections found."};
+})()]]&gt;&lt;/check_script&gt;
+        &lt;is_active&gt;true&lt;/is_active&gt;
+        &lt;is_clone_sensitive&gt;false&lt;/is_clone_sensitive&gt;
+        &lt;is_manual&gt;false&lt;/is_manual&gt;
+        &lt;module&gt;HS&lt;/module&gt;
+        &lt;number&gt;CHK0000854&lt;/number&gt;
+        &lt;order/&gt;
+        &lt;remediation_guidance&gt;Conduct safety inspections through the HS module.&lt;/remediation_guidance&gt;
+        &lt;sys_class_name&gt;x_snc_airop_check_definition&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-06-13 17:01:43&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;88c3834ccfe5c7d08935fb251d851c23&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name/&gt;
+        &lt;sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="ServiceNow AI Readiness Optimization Platform"&gt;73e2562fcf244b908935fb251d851c78&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;x_snc_airop_check_definition_88c3834ccfe5c7d08935fb251d851c23&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-06-13 17:01:43&lt;/sys_updated_on&gt;
+    &lt;/x_snc_airop_check_definition&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-493058246</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>baaeb26dcf25c7d48935fb251d851cdc</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 08:34:42</sys_created_on>
+        <sys_id>b9af7e29cf65c7d48935fb251d851c71</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ed9de42c90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 08:34:42</sys_updated_on>
+        <type>Application File</type>
+        <update_guid>f5af7e295465c7d4ab6b9a8b306c7d3f</update_guid>
+        <update_guid_history>f5af7e295465c7d4ab6b9a8b306c7d3f:0,8771578ca4a10bd0a35614fb26ea4900:379694994</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">1372a7e1cfed0bd48935fb251d851c52</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-18 11:06:54</sys_created_on>
+        <sys_db_object display_value="" name="x_snc_airop_check_definition">x_snc_airop_check_definition</sys_db_object>
+        <sys_id>5af10d4f6e3a481cb45fdb585ecf9790</sys_id>
+        <sys_metadata>88c3834ccfe5c7d08935fb251d851c23</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceNow AI Readiness Optimization Platform" source="x_snc_airop">73e2562fcf244b908935fb251d851c78</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="ServiceNow AI Readiness Optimization Platform">73e2562fcf244b908935fb251d851c78</sys_scope>
+        <sys_scope_delete display_value="">3d15655892484816825b3e4059b36991</sys_scope_delete>
+        <sys_update_name>x_snc_airop_check_definition_88c3834ccfe5c7d08935fb251d851c23</sys_update_name>
+        <sys_update_version display_value="x_snc_airop_check_definition_88c3834ccfe5c7d08935fb251d851c23">b9af7e29cf65c7d48935fb251d851c71</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-18 11:06:54</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
